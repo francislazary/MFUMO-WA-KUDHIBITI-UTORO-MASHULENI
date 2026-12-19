@@ -1,0 +1,17 @@
+jina = "Francis"
+Siku_alizokosa = 1
+Sababu = "Nauli"
+print ("mwanafunzi",jina,"amekosa siku", Siku_alizokosa, "kwa sababu ya", Sababu)
+Siku_alizokosa = 1
+if Siku_alizokosa > 3:
+	print ("Huyu mwanafunzi ana hatari, anahitaji msaada  wa haraka")
+else:
+	print ("Huyu mwanafunzi bado yuko vizuri, endelea kumfuatilia")
+	wanafunzi_waliokosa = ["Francis","Lucy", "Baraka", "Zawadi"]
+	print (wanafunzi_waliokosa)
+	print ("jumla ya waliokosa leo:", len(wanafunzi_waliokosa))
+	wanafunzi_waliokosa. append ("Neema")
+	print (wanafunzi_waliokosa)
+	print ("Jumla sasa:", len(wanafunzi_waliokosa))
+	for mwanafunzi in wanafunzi_waliokosa:
+		print("Leo amekosa mfwatilie:", mwanafunzi)
