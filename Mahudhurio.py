@@ -1,9 +1,9 @@
 jina = "Francis"
-Siku_alizokosa = 1
-Sababu = "Nauli"
-print ("mwanafunzi",jina,"amekosa siku", Siku_alizokosa, "kwa sababu ya", Sababu)
-Siku_alizokosa = 1
-if Siku_alizokosa > 3:
+siku_alizokosa = 1
+sababu = "Nauli"
+print ("mwanafunzi",jina,"amekosa siku", siku_alizokosa, "kwa sababu ya", sababu)
+siku_alizokosa = 1
+if siku_alizokosa >= 3:
 	print ("Huyu mwanafunzi ana hatari, anahitaji msaada  wa haraka")
 else:
 	print ("Huyu mwanafunzi bado yuko vizuri, endelea kumfuatilia")
