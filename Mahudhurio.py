@@ -14,4 +14,9 @@ else:
 	print (wanafunzi_waliokosa)
 	print ("Jumla sasa:", len(wanafunzi_waliokosa))
 	for mwanafunzi in wanafunzi_waliokosa:
-		print("Leo amekosa mfwatilie:", mwanafunzi)
+		print("Leo amekosa mfwatilie:", mwanafunzi)	
+siku_alizokosa = 4
+if siku_alizokosa >= 3:
+    print("ONYO: Mwanafunzi amekosa sana!")
+else:
+    print("Safi: Mwanafunzi yuko vizuri")
