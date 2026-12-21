@@ -11,6 +11,8 @@ else:
 	print (wanafunzi_waliokosa)
 	print ("jumla ya waliokosa leo:", len(wanafunzi_waliokosa))
 	wanafunzi_waliokosa. append ("Neema")
+	wanafunzi_waliokosa. append ("Lazaro")
+	wanafunzi_waliokosa. append ("James")
 	print (wanafunzi_waliokosa)
 	print ("Jumla sasa:", len(wanafunzi_waliokosa))
 	for mwanafunzi in wanafunzi_waliokosa:
