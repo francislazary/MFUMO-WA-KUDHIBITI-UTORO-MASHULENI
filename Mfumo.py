@@ -25,3 +25,16 @@ with open("wanafunzi.txt", "w") as f:
         f.write(jina + "\n")
 
 print("Nimehifadhi kwenye wanafunzi.txt!")
+waliokosa = {}
+
+while True:
+    jina = input("Andika jina (au mwisho): ")
+    if jina.lower() == "mwisho":
+        break
+    siku = input(f"{jina} amekosa siku ngapi? ")
+    waliokosa[jina] = int(siku)
+    print(f"Nimemuongeza: {jina} - siku {siku}")
+
+print("")
+print("Waliokosa wote:", waliokosa)
+print("Jumla ya siku zote:", sum(waliokosa.values()))
