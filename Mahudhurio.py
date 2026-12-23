@@ -25,3 +25,5 @@ else:
 siku_za_wote = [1, 2, 3, 4, 2, 1, 3]
 jumla_ya_siku = sum(siku_za_wote)
 print("Jumla ya siku zilizokoswa na wanafunzi wote:", jumla_ya_siku)
+wastani = jumla_ya_siku / len(siku_za_wote)
+print("Wastani wa siku zilizokoswa:", wastani)
