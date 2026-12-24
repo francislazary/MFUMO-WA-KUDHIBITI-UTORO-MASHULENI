@@ -1,47 +1,37 @@
-# MFUMO WA MAHUDHURIO - toleo kamili V3 + GRAPH
+import matplotlib.pyplot as plt
 
 waliokosa = {}
 
-print("=== MFUMO WA MAHUDHURIO ===")
-print("Andika majina, ukimaliza andika mwisho")
-print("")
+def onyesha_menu():
+    print("--- MFUMO WA SHULE ---")
+    print("1. Kuongeza mwanafunzi")
+    print("2. Kuona Graph")
+    print("3. Kutoka")
+
+print("Karibu Mwalimu!")
 
 while True:
-    jina = input("Andika jina (au mwisho): ")
-    if jina.lower() == "mwisho":
+    onyesha_menu()
+    chaguo = input("Chagua namba (1/2/3): ")
+
+    if chaguo == "1":
+        jina = input("Andika jina: ")
+        siku = int(input(f"{jina} amekosa siku ngapi? "))
+        waliokosa[jina] = siku
+        print(f"{jina} ameongezwa!")
+        if siku >= 3:
+            print(f"ONYO! {jina} amekosa sana!")
+
+    elif chaguo == "2":
+        if len(waliokosa) == 0:
+            print("Hakuna mwanafunzi bado!")
+        else:
+            plt.bar(waliokosa.keys(), waliokosa.values())
+            plt.title("Waliokosa Shule")
+            plt.show()
+
+    elif chaguo == "3":
+        print("Kwaheri Mwalimu!")
         break
-    siku = input(f"{jina} amekosa siku ngapi? ")
-    waliokosa[jina] = int(siku)
-    print(f"Nimemuongeza: {jina} - siku {siku}")
-
-print("")
-print("=== MATOKEO ===")
-print("Waliokosa wote:", waliokosa)
-print("Jumla ya siku zote:", sum(waliokosa.values()))
-
-print("")
-print("=== ONYO ===")
-for jina, siku in waliokosa.items():
-    if siku >= 3:
-        print(f"ONYO: {jina} amekosa siku {siku} - mpigie mzazi!")
     else:
-        print(f"Safi: {jina} amekosa siku {siku} tu")
-
-# KUHIFADHI
-with open("wanafunzi.txt", "w") as f:
-    for jina, siku in waliokosa.items():
-        f.write(f"{jina} - siku {siku}\n")
-
-print("Nimehifadhi kwenye wanafunzi.txt!")
-
-# GRAPH
-import matplotlib.pyplot as plt
-
-majina = list(waliokosa.keys())
-siku_list = list(waliokosa.values())
-
-plt.bar(majina, siku_list)
-plt.title("Siku Zilizokoswa")
-plt.xlabel("Majina")
-plt.ylabel("Siku")
-plt.show()
+        print("Chaguo sio sahihi!")
