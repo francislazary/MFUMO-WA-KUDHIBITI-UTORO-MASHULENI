@@ -3,7 +3,6 @@ import os
 
 waliokosa = {}
 
-# Soma file ukifungua app - mfumo unakumbuka
 try:
     for line in open("wanafunzi.txt"):
         jina_old, siku_old = line.strip().split(",")
@@ -15,7 +14,8 @@ def onyesha_menu():
     print("\n--- MFUMO WA KUDHIBITI UTORO ---")
     print("1. Ingiza Mwanafunzi")
     print("2. Onyesha Graph")
-    print("3. Toka")
+    print("3. Nani Amekosa Sana?")
+    print("4. Toka")
 
 while True:
     onyesha_menu()
@@ -44,6 +44,16 @@ while True:
             print("Graph imehifadhiwa kama graph.png!")
 
     elif chaguo == "3":
+        if len(waliokosa) == 0:
+            print("Hakuna mwanafunzi bado!")
+        else:
+            bora = max(waliokosa, key=waliokosa.get)
+            print(f"\n*** {bora} ndiye amekosa sana zaidi: siku {waliokosa[bora]} ***")
+            print("\nWote kwa mpangilio:")
+            for j, s in sorted(waliokosa.items(), key=lambda x: x[1], reverse=True):
+                print(f"{j}: siku {s}")
+
+    elif chaguo == "4":
         print("Kwaheri Mwalimu!")
         break
 
