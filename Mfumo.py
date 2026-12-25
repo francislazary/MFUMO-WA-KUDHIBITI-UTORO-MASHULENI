@@ -1,23 +1,29 @@
 import matplotlib.pyplot as plt
 
 waliokosa = {}
-
+try:
+    for line in open("wanafunzi.txt"):
+        jina_old, siku_old = line.strip().split(",")
+        waliokosa[jina_old] = int(siku_old)
+except:
+    pass
 def onyesha_menu():
-    print("\n--- MFUMO WA KUDHIBITI UTORO ---")
-    print("1. Ingiza Mwanafunzi")
-    print("2. Onyesha Graph")
-    print("3. Toka")
+    print("--- MFUMO WA SHULE ---")
+    print("1. Kuongeza mwanafunzi")
+    print("2. Kuona Graph")
+    print("3. Kutoka")
+
+print("Karibu Mwalimu!")
 
 while True:
     onyesha_menu()
-    chaguo = input("Chagua namba: ")
+    chaguo = input("Chagua namba (1/2/3): ")
 
     if chaguo == "1":
-        jina = input("Jina la mwanafunzi: ")
-        siku = int(input("Siku alizokosa: "))
+        jina = input("Andika jina: ")
+        siku = int(input(f"{jina} amekosa siku ngapi? "))
         waliokosa[jina] = siku
         print(f"{jina} ameongezwa!")
-
         if siku >= 3:
             print(f"ONYO! {jina} amekosa sana!")
 
@@ -27,8 +33,6 @@ while True:
         else:
             plt.bar(waliokosa.keys(), waliokosa.values())
             plt.title("Waliokosa Shule")
-            plt.xlabel("Wanafunzi")
-            plt.ylabel("Siku Walizokosa")
             plt.savefig("graph.png")
             plt.close()
             print("Graph imehifadhiwa kama graph.png! I-fungue kwenye Files!")
@@ -36,6 +40,9 @@ while True:
     elif chaguo == "3":
         print("Kwaheri Mwalimu!")
         break
-
     else:
         print("Chaguo sio sahihi!")
+import os
+print("File imehifadhiwa hapa:", os.getcwd())
+open("wanafunzi.txt", "a").write(f"{jina},{siku}\n")
+print("Nimemaliza kuhifadhi!")
