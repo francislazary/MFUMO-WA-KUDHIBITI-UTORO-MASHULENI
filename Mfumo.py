@@ -15,7 +15,8 @@ def onyesha_menu():
     print("1. Ingiza Mwanafunzi")
     print("2. Onyesha Graph")
     print("3. Nani Amekosa Sana?")
-    print("4. Toka")
+    print("4. Tafuta Mwanafunzi")
+    print("5. Toka")
 
 while True:
     onyesha_menu()
@@ -52,10 +53,15 @@ while True:
             print("\nWote kwa mpangilio:")
             for j, s in sorted(waliokosa.items(), key=lambda x: x[1], reverse=True):
                 print(f"{j}: siku {s}")
-
     elif chaguo == "4":
-        print("Kwaheri Mwalimu!")
-        break
-
+        jina = input("Andika jina: ").capitalize()
+        if jina in waliokosa:
+            print(f"{jina} amekosa siku {waliokosa[jina]}")
+        else:
+            print(f"{jina} hayupo kwenye orodha")
+    elif chaguo =="5":
+    	print("Kwaheri Mwalimu, Francis Anakukaribisha tena")
+    	break
     else:
         print("Chaguo sio sahihi!")
+        break
