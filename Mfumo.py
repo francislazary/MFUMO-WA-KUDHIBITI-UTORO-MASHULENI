@@ -17,7 +17,8 @@ def onyesha_menu():
     print("3. Nani Amekosa Sana?")
     print("4. Tafuta Mwanafunzi")
     print("5. Wastani wa Utoro")
-    print("6. Toka")
+    print("6. Onyo - Waliokosa 3+")
+    print("7. Toka")
 
 while True:
     onyesha_menu()
@@ -68,7 +69,16 @@ while True:
             wastani = jumla / len(waliokosa)
             print(f"Wastani wa utoro: siku {wastani:.1f}")
             print(f"Jumla ya siku zote: {jumla}")
-    elif chaguo =="6":
+    elif chaguo == "6":
+        print("--- WANAFUNZI WENYE HATARI ---")
+        hatari = False
+        for jina, siku in waliokosa.items():
+            if siku >= 3:
+                print(f"⚠️ {jina}: siku {siku} - ONYO!")
+                hatari = True
+        if not hatari:
+            print("Hakuna mwanafunzi mwenye hatari!")
+    elif chaguo =="7":
     	print("Kwaheri Mwalimu")
     	break
     else:
