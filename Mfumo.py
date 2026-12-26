@@ -60,8 +60,7 @@ while True:
         else:
             print(f"{jina} hayupo kwenye orodha")
     elif chaguo =="5":
-    	print("Kwaheri Mwalimu, Francis Anakukaribisha tena")
+    	print("Kwaheri Mwalimu")
     	break
     else:
         print("Chaguo sio sahihi!")
-        break
