@@ -1,12 +1,31 @@
-# MFUMO-WA-KUDHIBITI-UTORO-MASHULENI
+# MKUS - Mfumo wa Kudhibiti Utoro Shuleni 🇹🇿
 
-Mfumo wa kufuatilia wanafunzi waliokosa shuleni kwa kutumia Python.
+**Live Demo:** https://francislazary.github.io/MFUMO-WA-KUDHIBITI-UTORO-MASHULENI/
 
-## Inafanya nini?
-- Inahifadhi orodha ya wanafunzi waliokosa
-- Inahesabu jumla ya waliokosa kwa kutumia len()
-- Inaongeza wanafunzi wapya kwa kutumia append()
-- Inawataja wanafunzi mmoja mmoja kwa kutumia Loop
+Mfumo wa wavuti unaowasaidia walimu kufuatilia mahudhurio, watoro, na kutoa ripoti za mwezi. Unafanya kazi **offline** na unaweza ku-install kama App kwenye simu.
 
-## Lengo
-Kuchambua sababu za kweli za utoro kama Nauli, ili kutoa suluhisho sahihi kwa kila mwanafunzi.
+## Safari ya Mradi
+
+1. **V1 - Mfumo.py:** Python CLI - Mwanzo, Terminal App
+2. **V20 - app.py:** Flask Web App - Ilijaribiwa na walimu, amendment 6 zikarekebishwa
+3. **V23 - MKUS PWA:** Offline HTML - Inatumika na walimu bila server
+
+## Vipengele
+
+- 👨‍🏫 Usajili wa Mwalimu na Mkondo
+- 👥 Wanafunzi - Wasichana A-Z kwanza, halafu Wavulana A-Z
+- ✅ Attendance ya kila siku
+- ⚠️ Watoro - Onyo la 1, 2, 3 na Sugu, na sehemu ya kuandika How Handled
+- 📊 Ripoti ya Mwezi - Mahudhurio %, Wastani, Kila mwanafunzi
+- 🔍 Search kwenye kila kipengele
+- 🗑️ Clear Data - Kwa mwalimu mpya
+- 📱 Install kama App - PWA, Offline
+
+## Teknolojia
+
+HTML, CSS, JavaScript, LocalStorage, GitHub Pages
+
+## Mtengenezaji
+
+**Francis Anaeli Lazaro** - Mwombaji wa NM-AIST
+Moshi, Kilimanjaro, Tanzania
