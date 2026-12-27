@@ -9,6 +9,7 @@ Mfumo wa wavuti unaowasaidia walimu kufuatilia mahudhurio, watoro, na kutoa ripo
 1. **V1 - Mfumo.py:** Python CLI - Mwanzo, Terminal App
 2. **V20 - app.py:** Flask Web App - Ilijaribiwa na walimu, amendment 6 zikarekebishwa
 3. **V23 - MKUS PWA:** Offline HTML - Inatumika na walimu bila server
+4. **V25 - MKUS PWA:** Offline HTML - Edit Mwanafunzi, Badilisha Mwalimu, Print, SMS kwa Mzazi, Clear User Data - Feedback za walimu 5 zimeingia
 
 ## Vipengele
 
