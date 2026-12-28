@@ -21,6 +21,7 @@ Mfumo wa wavuti unaowasaidia walimu kufuatilia mahudhurio, watoro, na kutoa ripo
 - 🔍 Search kwenye kila kipengele
 - 🗑️ Clear Data - Kwa mwalimu mpya
 - 📱 Install kama App - PWA, Offline
+- **Python Data Analysis:** `mkus_unganisho.py` - Inasoma data ya MKUS na kutoa ripoti ya watoro kiotomatiki
 
 ## Teknolojia
 
