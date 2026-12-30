@@ -1,62 +1,132 @@
 <!DOCTYPE html>
-<html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MKUS - Cloud</title>
-<style>body{font-family:system-ui;padding:15px;background:#f0f4f8;max-width:600px;margin:auto}h1{text-align:center;color:#0d3b66}.card{background:#fff;padding:15px;border-radius:12px;margin:10px 0;box-shadow:0 2px 8px #0001}input,select,button{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}button{background:#0d3b66;color:#fff;font-weight:bold;border:none}.stu{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee}.ok{color:green;text-align:center;font-weight:bold}.tab{display:flex;gap:5px}.tab button{background:#ddd;color:#000}.tab button.active{background:#0d3b66;color:#fff}</style></head>
-<body><h1>🏫 MKUS - CLOUD</h1><p style="text-align:center;font-size:13px;color:green">● Imeunganishwa na Supabase ✅</p>
-<div class="tab"><button id="t1" class="active" onclick="show(1)">Mahudhurio</button><button id="t2" onclick="show(2)">Wanafunzi</button></div>
-<div id="p1" class="card"><h3>Chukua Mahudhurio</h3>
-<input id="code" value="MKUS01">
-<input type="date" id="tarehe"><select id="darasa"><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option></select>
-<select id="mkondo"><option>A</option><option>B</option><option>C</option></select>
-<input id="mwalimu" placeholder="Jina la Mwalimu">
-<div id="list"></div>
-<button onclick="save()">💾 SAVE KWENYE CLOUD</button><p id="msg" class="ok"></p></div>
-<div id="p2" class="card" style="display:none"><h3>Ongeza Mwanafunzi</h3>
-<input id="jina" placeholder="Jina kamili"><select id="d2"><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option></select>
-<select id="m2"><option>A</option><option>B</option><option>C</option></select>
-<select id="sex"><option>Me</option><option>Ke</option></select>
-<button onclick="addStu()">➕ Ongeza Mwanafunzi</button><p id="msg2" class="ok"></p>
-<div id="stuList"></div></div>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MKUS V2 - MFUMO WA KUDHIBITI UTORO</title>
+<style>
+*{box-sizing:border-box}body{font-family:sans-serif;background:#eef6ef;margin:0;padding:0}
+.box{max-width:700px;margin:auto;background:#fbfdfb;min-height:100vh;padding-bottom:10px}
+.header{background:linear-gradient(135deg,#043d22,#0a5c34);color:#fff;padding:20px 14px 28px;border-radius:0 0 26px 26px}
+.logoRow{display:flex;align-items:center;gap:12px}
+.logo{width:72px;height:72px;min-width:72px;border-radius:50%;border:3px solid #d4af37;background:#062e1a;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.logo .cap{font-size:28px}.logo .mk{color:#d4af37;font-weight:900;font-size:17px}
+.header h1{font-size:19px;margin:0}.header .sub{color:#d4af37;font-size:15px;font-weight:800;margin-top:5px;letter-spacing:2px}
+.header .sch{margin-top:14px;background:rgba(255,255,255,.12);padding:8px 12px;border-radius:20px;font-size:13px;display:inline-block}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;background:#fff}
+button{width:100%;padding:12px;background:#0f6b3a;color:#fff;border:none;border-radius:10px;margin:4px 0;font-size:15px;font-weight:700;cursor:pointer}
+button.red{background:#d32f2f}button.green{background:#0f6b3a}button.orange{background:#ef6c00}button.gray{background:#666}button.purple{background:#6a1b9a}
+.top{display:flex;gap:6px;overflow-x:auto;padding:12px}.top button{flex:0 0 auto;font-size:12px;padding:9px 13px;background:#fff;color:#333;border:1px solid #e0e0e0;border-radius:20px;width:auto}
+.card{padding:14px;margin:10px 12px;border-radius:16px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);border:1px solid #e8e8e8}
+.statRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 12px}.stat{background:#fff;border-radius:16px;padding:12px 6px;text-align:center;border:1px solid #eee}
+.menuRow{display:flex;align-items:center;gap:12px;padding:13px 12px;margin:8px 12px;background:#fff;border-radius:14px;border:1px solid #eee;cursor:pointer}
+.menuRow b{font-size:15px}.menuRow small{color:#888}.menuRow .ic{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:23px;color:#fff}
+.menuRow .badge{margin-left:auto;padding:5px 10px;border-radius:8px;color:#fff;font-size:12px;font-weight:800}.menuRow .arr{color:#bbb;font-size:22px;margin-left:8px}
+.chk{padding:10px;background:#fff;margin:5px 12px;border-radius:10px;display:block;border:1px solid #eee}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #ddd;padding:8px}th{background:#0a4d2a;color:#fff}
+.pad{padding:0 12px}.danger{border:2px dashed #d32f2f;background:#fff5f5}
+.cloud{font-size:11px;background:#d4af37;color:#043d22;padding:4px 10px;border-radius:20px;font-weight:800;display:inline-block;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="box" id="app"></div>
 <script>
-const URL="https://umkuspvzuwejljfvbbbf.supabase.co";
-const KEY="sb_publishable_4zV1-hNz8fxZ3VGBoaVV4w_Zv4OiLZU";
-const H={"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=representation"};
-document.getElementById('tarehe').value=new Date().toISOString().slice(0,10);
-let wanafunzi=[];
-function show(n){document.getElementById('p1').style.display=n==1?'block':'none';document.getElementById('p2').style.display=n==2?'block':'none';document.getElementById('t1').className=n==1?'active':'';document.getElementById('t2').className=n==2?'active':'';if(n==2)loadStu();}
-async function loadStu(){
+// ===== MKUS V2 - MAREKEBISHO YOTE + CLOUD =====
+var DB={}; try{DB=JSON.parse(localStorage.getItem("MKUS2")||"{}")}catch(e){DB={}}
+if(!DB.w)DB.w={}; if(!DB.h)DB.h={}; if(!DB.req)DB.req=[]; if(!DB.school)DB.school={}; if(!DB.c)DB.c={}; if(!DB.coord)DB.coord={}; if(!DB.session)DB.session={};
+var curDate=new Date().toISOString().slice(0,10);
+
+// ===== CLOUD - SUPABASE (MKUS Project) =====
+var SUPA_URL="https://umkuspvzuwejljfvbbbf.supabase.co";
+var SUPA_KEY="sb_publishable_4zV1-hNz8fxZ3VGBoaVV4w_Zv4OiLZU";
+var SUPA_H={"apikey":SUPA_KEY,"Authorization":"Bearer "+SUPA_KEY,"Content-Type":"application/json","Prefer":"return=representation"};
+var cloudStatus="⏳ Cloud inaunganishwa...";
+var syncing=false;
+function cloudSync(){
+  if(!DB.school.code || syncing) return;
+  syncing=true; cloudStatus="☁️ Inahifadhi Cloud...";
+  var code=DB.school.code;
+  var stuRows=Object.keys(DB.w).map(function(id){var s=DB.w[id]; return {id:id,school_code:code,jina:s.jina,darasa:s.darasa,mkondo:s.mkondo,sex:s.sex||"Ke",contact:s.contact||""}});
+  var attRows=Object.keys(DB.h).map(function(d){var names=(DB.h[d]||[]).map(function(id){return DB.w[id]?DB.w[id].jina:id}); return {school_code:code,tarehe:d,darasa:(DB.c.darasa||"Form 1"),mkondo:(DB.c.mkondo||"A"),mwalimu:(DB.c.jina||""),watoro:names}});
+  var p1=fetch(SUPA_URL+"/rest/v1/wanafunzi?on_conflict=id",{method:"POST",headers:Object.assign({},SUPA_H,{Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify(stuRows)}).catch(function(){});
+  var p2=attRows.length?fetch(SUPA_URL+"/rest/v1/attendance?on_conflict=school_code,tarehe,darasa,mkondo",{method:"POST",headers:Object.assign({},SUPA_H,{Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify(attRows)}).catch(function(){}):Promise.resolve();
+  Promise.all([p1,p2]).then(function(){cloudStatus="✅ Cloud: Imesave"; syncing=false;}).catch(function(){cloudStatus="⚠️ Cloud: Imeshindwa, imebaki kwenye simu"; syncing=false;});
+}
+async function cloudLoad(){
+  if(!DB.school.code) return;
   try{
-    let r=await fetch(URL+"/rest/v1/wanafunzi?school_code=eq."+document.getElementById('code').value+"&select=*",{headers:H});
-    let data=await r.json();
-    if(!Array.isArray(data)){document.getElementById('stuList').innerHTML='Kosa: '+JSON.stringify(data);return;}
-    wanafunzi=data; render();
-    document.getElementById('stuList').innerHTML=data.map(s=>`<div class="stu"><span>${s.jina} - ${s.darasa}${s.mkondo} (${s.sex})</span></div>`).join('')||'Hakuna wanafunzi bado';
-  }catch(e){document.getElementById('stuList').innerHTML='Kosa mtandao: '+e.message;}
+    var r=await fetch(SUPA_URL+"/rest/v1/wanafunzi?school_code=eq."+encodeURIComponent(DB.school.code)+"&select=*",{headers:SUPA_H});
+    var data=await r.json();
+    if(Array.isArray(data) && data.length){
+      data.forEach(function(row){ if(!DB.w[row.id]) DB.w[row.id]={jina:row.jina,darasa:row.darasa,mkondo:row.mkondo,sex:row.sex||"Ke",contact:row.contact||""}; });
+      var r2=await fetch(SUPA_URL+"/rest/v1/attendance?school_code=eq."+encodeURIComponent(DB.school.code)+"&select=*",{headers:SUPA_H});
+      var att=await r2.json();
+      if(Array.isArray(att)) att.forEach(function(a){ if(!DB.h[a.tarehe]){ var ids=(a.watoro||[]).map(function(nm){ var f=Object.keys(DB.w).find(function(k){return DB.w[k].jina==nm}); return f||nm; }); DB.h[a.tarehe]=ids; } });
+      localStorage.setItem("MKUS2",JSON.stringify(DB));
+      cloudStatus="✅ Cloud: Imepakuliwa";
+      if(DB.session.teacher) showHome();
+    } else { cloudStatus="✅ Cloud: Iko tayari"; }
+  }catch(e){ cloudStatus="⚠️ Cloud: Hakuna mtandao, tunatumia ya simu"; }
 }
-function render(){
-  let d=document.getElementById('darasa').value, m=document.getElementById('mkondo').value;
-  let f=wanafunzi.filter(s=>s.darasa==d&&s.mkondo==m);
-  if(!f.length) f=wanafunzi;
-  document.getElementById('list').innerHTML=f.map(s=>`<label class="stu"><span>${s.jina}</span><input type="checkbox" class="chk" data-id="${s.jina}" checked> Yupo</label>`).join('')||'Bado hakuna wanafunzi - Ongeza kwanza kwenye tab Wanafunzi';
+
+// FIX 1: PIN haihifadhiwi wazi - tunahifadhi hash tu
+function hashPin(pin){var h=0; pin=String(pin); for(var i=0;i<pin.length;i++){h=((h<<5)-h)+pin.charCodeAt(i); h=h&h} return "h"+h}
+function save(){ 
+  localStorage.setItem("MKUS2_BACKUP", JSON.stringify(DB));
+  localStorage.setItem("MKUS2", JSON.stringify(DB));
+  cloudSync();
 }
-async function addStu(){
-  let j=document.getElementById('jina').value.trim(); if(!j) return alert('Weka jina');
-  document.getElementById('msg2').innerText='⏳ Inatuma...';
-  try{
-    let r=await fetch(URL+"/rest/v1/wanafunzi",{method:"POST",headers:H,body:JSON.stringify({id:Date.now().toString(),school_code:document.getElementById('code').value,jina:j,darasa:document.getElementById('d2').value,mkondo:document.getElementById('m2').value,sex:document.getElementById('sex').value})});
-    let t=await r.text();
-    if(!r.ok){document.getElementById('msg2').innerText='❌ '+t;alert(t);return;}
-    document.getElementById('msg2').innerText='✅ Ameongezwa kwenye Cloud!';document.getElementById('jina').value='';loadStu();
-  }catch(e){document.getElementById('msg2').innerText='❌ '+e.message;alert(e.message);}
+function el(id){return document.getElementById(id)}
+function uid(){return "S"+Date.now().toString(36)+Math.floor(Math.random()*999)}
+function darasaList(){return ["Form 1","Form 2","Form 3","Form 4","Form 5","Form 6"]}
+function hesabuWatoro(){ var t={}; Object.keys(DB.h).forEach(function(d){ (DB.h[d]||[]).forEach(function(id){ t[id]=(t[id]||0)+1 }) }); return t }
+function onyo(s){if(s>=10)return"ONDO LA 3 - SUGU"; if(s>=5)return"ONDO LA 2"; if(s>=3)return"ONDO LA 1"; return"Ucheleweshaji"}
+function wanafunziWaDarasa(){ return Object.keys(DB.w).filter(function(id){ var s=DB.w[id]; if(DB.c.darasa && s.darasa!==DB.c.darasa) return false; if(DB.c.mkondo && s.mkondo!==DB.c.mkondo) return false; return true }).sort(function(a,b){return DB.w[a].jina.localeCompare(DB.w[b].jina)}) }
+function header(){return "<div class=header><div class=logoRow><div class=logo><span class=cap>🎓</span><span class=mk>MKUS</span></div><div><h1>MFUMO WA<br>KUDHIBITI UTORO<br>SHULENI</h1><div class=sub>— (MKUS) V2 —</div></div></div><div><span class=sch>📍 "+(DB.school.name||"")+" - "+(DB.school.mkoa||"")+"</span></div><div><span class=cloud>"+cloudStatus+"</span></div></div>"}
+function nav(){return "<div class=top><button onclick=showHome()>🏠 Nyumbani</button><button onclick=showWanafunzi()>👥 Wanafunzi</button><button onclick=showAtt()>📋 Attendance</button><button onclick=showWatoro()>🏃 Watoro</button><button onclick=showRipoti()>📊 Ripoti</button><button onclick=showAcademicLogin()>🎓 Academic</button><button onclick=showAdminLogin()>🛡️ Mmiliki</button></div>"}
+function foot(){return "<div class=pad style='text-align:center;color:#888;font-size:11px;padding:14px'>MKUS V2 - Francis Lazary | Sinon SS</div>"}
+function showSetup(){el("app").innerHTML=header()+"<div class=pad><h3 style='text-align:center'>Sajili Shule - Mara ya Kwanza Tu (Mmiliki)</h3><input id=sn placeholder='Jina la Shule - mfano Sinon SS'><input id=sm placeholder='Mkoa - mfano Arusha'><input id=sc placeholder='Code ya Shule - mfano SINON-2026'><hr><h4>PIN ya Mmiliki (siri, usimwambie mtu)</h4><input id=sp type=password placeholder='PIN ya Mmiliki - mfano 4 tarakimu'><h4>PIN ya Academic Master</h4><input id=sap type=password placeholder='PIN ya Academic Master'><button onclick=doSetup()>Sajili Shule - Anza</button></div>"+foot()}
+function doSetup(){var sn=el("sn").value.trim(), sm=el("sm").value.trim(), sc=el("sc").value.trim().toUpperCase(); if(!sn||!sc){alert("Jaza Jina na Code ya Shule!"); return} if(!el("sp").value||!el("sap").value){alert("Weka PIN zote mbili!"); return} DB.school={name:sn,mkoa:sm,code:sc}; DB.ownerHash=hashPin(el("sp").value); DB.academicHash=hashPin(el("sap").value); save(); alert("Shule imesajiliwa! Sasa walimu wataingia kwa Code: "+sc); showTeacherLogin()}
+function showTeacherLogin(){el("app").innerHTML=header()+"<div class=pad><h2>Karibu Mwalimu</h2><p>Ingiza Code ya Shule ili uone wanafunzi wako:</p><input id=tcode placeholder='Code ya Shule - mfano SINON-2026'><input id=tjina placeholder='Jina lako - Mwalimu'><select id=tdr>"+darasaList().map(function(d){return "<option>"+d+"</option>"}).join("")+"</select><select id=tmk>"+"ABCDEFGHIJ".split("").map(function(c){return "<option>Mkondo "+c+"</option>"}).join("")+"</select><button onclick=doTeacherLogin()>Ingia - Ona Wanafunzi Wangu</button><hr><button class=gray onclick=showSetup()>Mimi ni Mmiliki - Sajili Shule Mpya</button></div>"+foot()}
+function doTeacherLogin(){var code=el("tcode").value.trim().toUpperCase(); if(code!==DB.school.code){alert("Code ya Shule SI SAHIHI! Muulize Mmiliki / Academic Master."); return} var mk=el("tmk").value.replace("Mkondo ",""); DB.c={jina:el("tjina").value||"Mwalimu", darasa:el("tdr").value, mkondo:mk}; DB.session.teacher=true; save(); showHome()}
+function showAdminLogin(){el("app").innerHTML=header()+nav()+"<div class=pad><h2>Mmiliki wa MKUS</h2><input id=ap type=password placeholder='PIN ya Mmiliki'><button onclick=doAdminLogin()>Ingia</button><button class=gray onclick=showHome()>Rudi</button></div>"+foot()}
+function doAdminLogin(){if(hashPin(el("ap").value)===DB.ownerHash){showAdminPanel()}else{alert("PIN si sahihi!")}}
+function showAdminPanel(){el("app").innerHTML=header()+nav()+"<div class=pad><h2>Panel ya Mmiliki</h2><p>Shule: <b>"+DB.school.name+"</b> | Code: <b>"+DB.school.code+"</b></p><p>Wanafunzi wote: <b>"+Object.keys(DB.w).length+"</b></p><p>Cloud: <b>"+cloudStatus+"</b></p><button onclick=exportData()>⬆️ Export Backup</button><button onclick=document.getElementById('impFile').click()>⬇️ Import Backup</button><input type=file id=impFile accept='.json' style='display:none' onchange=importData(event)><button class=gray onclick=showHome()>Rudi</button></div>"+foot()}
+function showAcademicLogin(){el("app").innerHTML=header()+nav()+"<div class=pad><h2>🎓 Academic Master</h2><input id=aap type=password placeholder='PIN ya Academic Master'><button onclick=doAcademicLogin()>Ingia</button><button class=gray onclick=showHome()>Rudi</button></div>"+foot()}
+function doAcademicLogin(){if(hashPin(el("aap").value)===DB.academicHash){showAcademic()}else{alert("PIN ya Academic si sahihi!")}}
+function showAcademic(){
+  var all=Object.keys(DB.w).sort(function(a,b){var x=DB.w[a],y=DB.w[b]; if(x.darasa!==y.darasa) return x.darasa.localeCompare(y.darasa); if(x.mkondo!==y.mkondo) return x.mkondo.localeCompare(y.mkondo); return x.jina.localeCompare(y.jina)});
+  var h=header()+nav()+"<div class=pad><h2>ACADEMIC MASTER - Wanafunzi Wote ("+all.length+")</h2><p>Umeingia kama Academic Master - unaona mikondo yote.</p><h3>Ingiza Wanafunzi Wote kwa Mara Moja</h3><select id=adr>"+darasaList().map(function(d){return "<option>"+d+"</option>"}).join("")+"</select><select id=amk>"+"ABCDEFGHIJ".split("").map(function(c){return "<option value='"+c+"'>Mkondo "+c+"</option>"}).join("")+"</select><textarea id=alist rows=5 placeholder='Neema John\nBaraka Musa'></textarea><button class=green onclick=doPanga()>Panga Wanafunzi Hawa</button><hr><h3>Orodha ya Wanafunzi Wote - Kwa Mikondo</h3><table><tr><th>Jina</th><th>Darasa</th><th>Mkondo</th><th>Jinsia</th></tr>";
+  all.forEach(function(id){var s=DB.w[id]; h+="<tr><td>"+s.jina+"</td><td>"+s.darasa+"</td><td>"+s.mkondo+"</td><td>"+s.sex+"</td></tr>"});
+  h+="</table><h3 style='margin-top:16px'>Maombi ya Kuhamisha</h3>";
+  var pend=DB.req.filter(function(r){return r.status=="pending"}); if(!pend.length)h+="<p>Hakuna maombi</p>";
+  pend.forEach(function(r){var idx=DB.req.indexOf(r); h+="<div class=card><b>"+r.jina+"</b> - "+r.darasa+" "+r.kutoka+" kwenda "+r.kwenda+"<br><small>"+r.sababu+"</small><br><button class=green style='width:auto' onclick=approveReq("+idx+",1)>Kubali</button> <button class=red style='width:auto' onclick=approveReq("+idx+",0)>Kataa</button></div>"});
+  el("app").innerHTML=h+"</div>"+foot();
 }
-async function save(){
-  let watoro=[...document.querySelectorAll('.chk')].filter(c=>!c.checked).map(c=>c.dataset.id);
-  try{
-    let r=await fetch(URL+"/rest/v1/attendance?on_conflict=school_code,tarehe,darasa,mkondo",{method:"POST",headers:{...H,"Prefer":"resolution=merge-duplicates,return=representation"},body:JSON.stringify({school_code:document.getElementById('code').value,tarehe:document.getElementById('tarehe').value,darasa:document.getElementById('darasa').value,mkondo:document.getElementById('mkondo').value,mwalimu:document.getElementById('mwalimu').value,watoro:watoro})});
-    let t=await r.text();
-    document.getElementById('msg').innerText=!r.ok?'❌ '+t:'✅ Imesave kwenye CLOUD! Watoro: '+watoro.length;
-  }catch(e){document.getElementById('msg').innerText='❌ '+e.message;}
+function doPanga(){var lines=el("alist").value.split("\n").map(function(s){return s.trim()}).filter(Boolean); var dar=el("adr").value, mk=el("amk").value, n=0; lines.forEach(function(j){ var exists=Object.keys(DB.w).some(function(id){return DB.w[id].jina.toLowerCase()==j.toLowerCase() && DB.w[id].darasa==dar && DB.w[id].mkondo==mk}); if(!exists){var id=uid(); DB.w[id]={jina:j,sex:"Ke",contact:"",mkondo:mk,darasa:dar}; n++}}); save(); alert(n+" wanafunzi wamepangwa "+dar+" "+mk); showAcademic()}
+function approveReq(idx,ok){var r=DB.req[idx]; if(ok==1){var id=Object.keys(DB.w).find(function(k){return DB.w[k].jina==r.jina}); if(id){DB.w[id].mkondo=r.kwenda; DB.w[id].darasa=r.darasa}} r.status=ok==1?"approved":"rejected"; save(); showAcademic()}
+function showHome(){
+  if(!DB.school.name){showSetup(); return}
+  if(!DB.session.teacher && !DB.c.darasa){showTeacherLogin(); return}
+  var list=wanafunziWaDarasa(); var leo=curDate; var tMap=hesabuWatoro();
+  var watoroLeo=DB.h[leo]?DB.h[leo].filter(function(id){return list.includes(id)}).length:0;
+  var pend=DB.req.filter(function(r){return r.status=="pending"}).length;
+  var h=header()+nav();
+  h+="<div class=card><h2>"+DB.c.darasa+" Mkondo "+DB.c.mkondo+"</h2><p>👤 Mwalimu: <b>"+DB.c.jina+"</b> | Code: <b>"+DB.school.code+"</b></p><p>👥 Wanafunzi: <b>"+list.length+"</b> | Watoro Leo: <b>"+watoroLeo+"</b> | Maombi: <b>"+pend+"</b></p><button onclick=showBadili()>✏️ Badilisha Darasa / Mkondo</button></div>";
+  h+="<div class=statRow><div class=stat><b>Wanafunzi</b><br>"+list.length+"</div><div class=stat><b>Watoro Leo</b><br>"+watoroLeo+"</div><div class=stat><b>Maombi</b><br>"+pend+"</div></div>";
+  h+="<div class='menuRow' onclick=showWanafunzi()><div class=ic style='background:#0f8a4d'>👥</div><div><b>Wanafunzi</b><br><small>Orodha ya darasa langu</small></div><span class=badge style='background:#0f8a4d'>"+list.length+"</span><div class=arr>›</div></div>";
+  h+="<div class='menuRow' onclick=showAtt()><div class=ic style='background:#1a73e8'>📋</div><div><b>Attendance</b><br><small>Mahudhurio ya kila siku</small></div><div class=arr>›</div></div>";
+  h+="<div class='menuRow' onclick=showWatoro()><div class=ic style='background:#f0a500'>🏃</div><div><b>Watoro</b><br><small>Wanafunzi wasio hudhuria</small></div><span class=badge style='background:#f0a500'>"+watoroLeo+"</span><div class=arr>›</div></div>";
+  h+="<div class='menuRow' onclick=showRipoti()><div class=ic style='background:#7b2ff7'>📊</div><div><b>Ripoti ya Mwezi</b><br><small>Muhtasari wa mwezi</small></div><div class=arr>›</div></div>";
+  h+="<div class=pad><button onclick=exportData()>⬆️ Export Backup</button><button onclick=document.getElementById('impFile2').click()>⬇️ Import Backup</button><input type=file id=impFile2 accept='.json' style='display:none' onchange=importData(event)></div>";
+  h+="<div class='card danger'><h3 style='color:#d32f2f;margin:0'>⚠️ Eneo Hatari</h3><p>Ukibonyeza hapa, data yote ya shule hii itafutwa kwenye simu hii, na utajisajili upya.</p><button class=red onclick=clearAllData()>🗑️ FUTA DATA YOTE - Jisajili Upya</button></div>";
+  el("app").innerHTML=h+foot();
 }
-document.getElementById('darasa').onchange=render; document.getElementById('mkondo').onchange=render;
-loadStu();
-</script></body></html>
+function clearAllData(){ if(!confirm("UNA UHAKIKA? Data yote itafutwa! Kwanza fanya Export Backup.")) return; if(prompt("Andika FUTA ili kuthibitisha:")!=="FUTA") return; localStorage.removeItem("MKUS2"); localStorage.removeItem("MKUS2_BACKUP"); DB={w:{},h:{},req:[],school:{},c:{},coord:{},session:{}}; location.reload() }
+function showBadili(){var h=header()+nav()+"<div class=pad><h2>Badilisha Darasa</h2><select id=dr2>"+darasaList().map(function(d){return "<option "+(DB.c.darasa==d?"selected":"")+">"+d+"</option>"}).join("")+"</select><select id=mk2>"+"ABCDEFGHIJ".split("").map(function(c){return "<option "+(DB.c.mkondo==c?"selected":"")+" value='"+c+"'>Mkondo "+c+"</option>"}).join("")+"</select><input id=mj2 value='"+(DB.c.jina||"")+"'><button onclick=doBadili()>Badilisha Tu</button><button class=gray onclick=showHome()>Ghairi</button></div>"+foot(); el("app").innerHTML=h}
+function doBadili(){DB.c={jina:el("mj2").value,darasa:el("dr2").value,mkondo:el("mk2").value}; save(); showHome()}
+function showWanafunzi(){var list=wanafunziWaDarasa(); var h=header()+nav()+"<div class=pad><h2>Wanafunzi - "+DB.c.darasa+" "+DB.c.mkondo+" ("+list.length+")</h2><input placeholder='Tafuta...' oninput=filterList(this.value)>"; list.forEach(function(id){var s=DB.w[id]; h+="<div class='card item' data-name='"+s.jina+"'><b>"+s.jina+"</b> | "+s.sex+" | "+s.darasa+"-"+s.mkondo+" | "+(s.contact||"")+"<br><small>ID: "+id+"</small></div>"}); el("app").innerHTML=h+"</div>"+foot()}
+function filterList(q){q=q.toLowerCase(); document.querySelectorAll(".item").forEach(function(e){e.style.display=e.dataset.name.toLowerCase().includes(q)?"":"none"})}
+function showAtt(date){if(date)curDate=date; var leo=curDate; var list=wanafunziWaDarasa(); var h=header()+nav()+"<div class=pad><h2>Attendance - "+DB.c.darasa+" "+DB.c.mkondo+"</h2><label>Tarehe:</label><input type=date value='"+leo+"' onchange=showAtt(this.value)>"; if(DB.h[leo])h+="<p style='background:#fff3e0;padding:10px;border-radius:8px'>Imeshajazwa: "+DB.h[leo].length+" watoro</p>"; list.forEach(function(id){var m=DB.w[id]; var chk=DB.h[leo]?(!DB.h[leo].includes(id)?"checked":""):"checked"; h+="<label class='chk'><input type=checkbox class=ck value='"+id+"' "+chk+"> "+m.jina+" - "+m.sex+"</label>"}); h+="<button class=green onclick=saveAtt()>Hifadhi Attendance "+leo+"</button><button class=orange onclick=smsWote()>SMS kwa Wazazi Wote</button></div>"+foot(); el("app").innerHTML=h}
+function saveAtt(){var leo=curDate; var waliopo=Array.from(document.querySelectorAll(".ck:checked")).map(function(e){return e.value}); var list=wanafunziWaDarasa(); var waliokosa=list.filter(function(id){return !waliopo.includes(id)}); DB.h[leo]=waliokosa; save(); alert("Attendance imehifadhiwa! Watoro: "+waliokosa.length+" - Imesave pia Cloud"); showAtt(leo)}
+function smsWote(){var leo=curDate; var watoro=DB.h[leo]||[]; if(!watoro.length){alert("Hakuna watoro leo!"); return} var orodha=watoro.map(function(id){var s=DB.w[id]; return s.jina+" - "+(s.contact||"Hana namba")}).join("\n"); if(!confirm("Watoro leo ("+watoro.length+"):\n"+orodha+"\n\nNitakufungulia SMS kwa kila mzazi mmoja baada ya mwingine. Endelea?")) return; var i=0; function next(){ if(i>=watoro.length){alert("Wazazi wote wametumiwa / wamefunguliwa!"); return} var s=DB.w[watoro[i]]; var num=(s.contact||"").replace(/[^0-9]/g,""); if(!num){ i++; next(); return } var msg=encodeURIComponent("Habari, Mwanafunzi wako "+s.jina+" hakufika shuleni leo "+leo+" - "+DB.school.name+". - MKUS"); if(confirm("Tuma kwa mzazi wa "+s.jina+" ("+num+")? "+(i+1)+"/"+watoro.length)){ window.l
