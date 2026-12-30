@@ -414,5 +414,35 @@ setInterval(function(){
   }catch(err){}
 },800);
 </script>
+<script>
+// FUTA WOTE - SALAMA
+function futaWanafunziWote(){
+  if(!confirm("Una uhakika unataka kuwafuta wanafunzi WOTE?")) return;
+  var t = prompt("Andika FUTA ili kuendelea");
+  if(t !== "FUTA"){ alert("Imeghairiwa"); return; }
+  var keys = Object.keys(localStorage);
+  for(var i=0;i<keys.length;i++){
+    var k = keys[i].toLowerCase();
+    if(k.indexOf("student")!==-1 || k.indexOf("wanafunzi")!==-1){
+      localStorage.removeItem(keys[i]);
+    }
+  }
+  alert("Wamefutwa!");
+  location.reload();
+}
+setTimeout(function(){
+  var btns = document.querySelectorAll("button");
+  for(var i=0;i<btns.length;i++){
+    if(btns[i].textContent.indexOf("Ingiza kutoka Excel")!==-1){
+      var b = document.createElement("button");
+      b.textContent = "🗑️ Futa Wanafunzi Wote";
+      b.style.cssText = "background:#dc2626;color:white;padding:10px 14px;border:none;border-radius:8px;font-weight:700;margin-top:8px;display:block;width:100%";
+      b.onclick = futaWanafunziWote;
+      btns[i].parentNode.insertBefore(b, btns[i].nextSibling);
+      break;
+    }
+  }
+},1000);
+</script>
 </body>
 </html>  
