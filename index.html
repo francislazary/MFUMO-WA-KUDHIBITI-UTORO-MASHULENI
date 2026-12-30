@@ -413,6 +413,29 @@ setInterval(function(){
     }
   }catch(err){}
 },800);
+function futaWanafunziWote(){
+  var c1 = confirm("⚠️ UNA UHAKIKA? Hii itawafuta wanafunzi WOTE 80. Hii haiwezi kutenduliwa!");
+  if(!c1) return;
+  var c2 = prompt("Kama una uhakika, andika FUTA ili kuendelea:");
+  if(c2 !== "FUTA"){
+    alert("Imeghairiwa. Hakuna aliyefutwa.");
+    return;
+  }
+  try{
+    // Futa kwenye storage zote zinazowezekana
+    Object.keys(localStorage).forEach(function(k){
+      if(k.toLowerCase().includes("student") || k.toLowerCase().includes("wanafunzi") || k.toLowerCase().includes("academic") || k.toLowerCase().includes("db")){
+        localStorage.removeItem(k);
+      }
+    });
+    // Kama kuna variable ya students kwenye window
+    if(window.students) window.students = [];
+    if(window.wanafunzi) window.wanafunzi = [];
+    if(window.DB) window.DB = [];
+  }catch(e){}
+  alert("Wanafunzi wote wamefutwa. Page itajipakia upya.");
+  location.reload();
+}
 </script>
 </body>
 </html>  
