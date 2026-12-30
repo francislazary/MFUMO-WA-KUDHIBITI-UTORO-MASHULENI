@@ -115,7 +115,6 @@ function showAcademic(){
   var pend=DB.req.filter(function(r){return r.status=="pending"}); if(!pend.length)h+="<p>Hakuna maombi</p>";
   pend.forEach(function(r){var idx=DB.req.indexOf(r); h+="<div class=card><b>"+r.jina+"</b> - "+r.darasa+" "+r.kutoka+" kwenda "+r.kwenda+"<br><small>"+r.sababu+"</small><br><button class=green style='width:auto' onclick=approveReq("+idx+",1)>Kubali</button> <button class=red style='width:auto' onclick=approveReq("+idx+",0)>Kataa</button></div>"});
   el("app").innerHTML=h+"</div>"+foot();
-  <button onclick="futaWanafunziWote()" style="background:#dc2626;color:white;padding:10px 14px;border:none;border-radius:8px;font-weight:700;margin-top:8px;">🗑️ Futa Wanafunzi Wote</button>
 }
 function deleteStudent(id){var s=DB.w[id]; var c=prompt("Futa "+s.jina+"? Andika FUTA ili kuthibitisha:"); if(c!=="FUTA")return; delete DB.w[id]; save(); showAcademic()}
 function moveStudent(id){var s=DB.w[id]; var nd=prompt("Hamisha "+s.jina+" kwenda Darasa gani? (Form 1 - Form 6)",s.darasa); if(!nd)return; var nm=prompt("Mkondo gani? (A-J)",s.mkondo); if(!nm)return; s.darasa=nd; s.mkondo=nm.toUpperCase(); save(); alert(s.jina+" sasa yuko "+s.darasa+" "+s.mkondo); showAcademic()}
