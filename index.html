@@ -31,26 +31,29 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid 
 <body>
 <div class="box" id="app"></div>
 <script>
-// ===== MKUS V2 - MAREKEBISHO YOTE + CLOUD =====
+window.onerror=function(m){var a=document.getElementById("app"); if(a && !a.innerHTML){a.innerHTML="<div style='padding:20px;color:#d32f2f'><h3>MKUS imekuta kosa:</h3><p>"+m+"</p><p>Data yako iko salama. Nipigie screenshot hii.</p></div>"}};
 var DB={}; try{DB=JSON.parse(localStorage.getItem("MKUS2")||"{}")}catch(e){DB={}}
 if(!DB.w)DB.w={}; if(!DB.h)DB.h={}; if(!DB.req)DB.req=[]; if(!DB.school)DB.school={}; if(!DB.c)DB.c={}; if(!DB.coord)DB.coord={}; if(!DB.session)DB.session={};
 var curDate=new Date().toISOString().slice(0,10);
-
-// ===== CLOUD - SUPABASE (MKUS Project) =====
 var SUPA_URL="https://umkuspvzuwejljfvbbbf.supabase.co";
 var SUPA_KEY="sb_publishable_4zV1-hNz8fxZ3VGBoaVV4w_Zv4OiLZU";
 var SUPA_H={"apikey":SUPA_KEY,"Authorization":"Bearer "+SUPA_KEY,"Content-Type":"application/json","Prefer":"return=representation"};
 var cloudStatus="⏳ Cloud inaunganishwa...";
 var syncing=false;
 function cloudSync(){
-  if(!DB.school.code || syncing) return;
-  syncing=true; cloudStatus="☁️ Inahifadhi Cloud...";
-  var code=DB.school.code;
-  var stuRows=Object.keys(DB.w).map(function(id){var s=DB.w[id]; return {id:id,school_code:code,jina:s.jina,darasa:s.darasa,mkondo:s.mkondo,sex:s.sex||"Ke",contact:s.contact||""}});
-  var attRows=Object.keys(DB.h).map(function(d){var names=(DB.h[d]||[]).map(function(id){return DB.w[id]?DB.w[id].jina:id}); return {school_code:code,tarehe:d,darasa:(DB.c.darasa||"Form 1"),mkondo:(DB.c.mkondo||"A"),mwalimu:(DB.c.jina||""),watoro:names}});
-  var p1=fetch(SUPA_URL+"/rest/v1/wanafunzi?on_conflict=id",{method:"POST",headers:Object.assign({},SUPA_H,{Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify(stuRows)}).catch(function(){});
-  var p2=attRows.length?fetch(SUPA_URL+"/rest/v1/attendance?on_conflict=school_code,tarehe,darasa,mkondo",{method:"POST",headers:Object.assign({},SUPA_H,{Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify(attRows)}).catch(function(){}):Promise.resolve();
-  Promise.all([p1,p2]).then(function(){cloudStatus="✅ Cloud: Imesave"; syncing=false;}).catch(function(){cloudStatus="⚠️ Cloud: Imeshindwa, imebaki kwenye simu"; syncing=false;});
+  try{
+    if(!DB.school.code || syncing) return;
+    if(Object.keys(DB.w).length===0 && Object.keys(DB.h).length===0) return;
+    syncing=true;
+    var code=DB.school.code;
+    var stuRows=Object.keys(DB.w).map(function(id){var s=DB.w[id]; return {id:id,school_code:code,jina:s.jina,darasa:s.darasa,mkondo:s.mkondo,sex:s.sex||"Ke",contact:s.contact||""}});
+    var attRows=Object.keys(DB.h).map(function(d){var names=(DB.h[d]||[]).map(function(id){return DB.w[id]?DB.w[id].jina:id}); return {school_code:code,tarehe:d,darasa:(DB.c.darasa||"Form 1"),mkondo:(DB.c.mkondo||"A"),mwalimu:(DB.c.jina||""),watoro:names}});
+    var jobs=[];
+    if(stuRows.length) jobs.push(fetch(SUPA_URL+"/rest/v1/wanafunzi?on_conflict=id",{method:"POST",headers:{"apikey":SUPA_KEY,"Authorization":"Bearer "+SUPA_KEY,"Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(stuRows)}));
+    if(attRows.length) jobs.push(fetch(SUPA_URL+"/rest/v1/attendance?on_conflict=school_code,tarehe,darasa,mkondo",{method:"POST",headers:{"apikey":SUPA_KEY,"Authorization":"Bearer "+SUPA_KEY,"Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(attRows)}));
+    if(!jobs.length){syncing=false; return;}
+    Promise.all(jobs).then(function(){cloudStatus="✅ Cloud: Imesave"; syncing=false;}).catch(function(){cloudStatus="⚠️ Cloud: Imeshindwa, imebaki kwenye simu"; syncing=false;});
+  }catch(e){syncing=false; cloudStatus="⚠️ Cloud: "+e.message;}
 }
 async function cloudLoad(){
   if(!DB.school.code) return;
@@ -58,20 +61,14 @@ async function cloudLoad(){
     var r=await fetch(SUPA_URL+"/rest/v1/wanafunzi?school_code=eq."+encodeURIComponent(DB.school.code)+"&select=*",{headers:SUPA_H});
     var data=await r.json();
     if(Array.isArray(data) && data.length){
-      data.forEach(function(row){ if(!DB.w[row.id]) DB.w[row.id]={jina:row.jina,darasa:row.darasa,mkondo:row.mkondo,sex:row.sex||"Ke",contact:row.contact||""}; });
-      var r2=await fetch(SUPA_URL+"/rest/v1/attendance?school_code=eq."+encodeURIComponent(DB.school.code)+"&select=*",{headers:SUPA_H});
-      var att=await r2.json();
-      if(Array.isArray(att)) att.forEach(function(a){ if(!DB.h[a.tarehe]){ var ids=(a.watoro||[]).map(function(nm){ var f=Object.keys(DB.w).find(function(k){return DB.w[k].jina==nm}); return f||nm; }); DB.h[a.tarehe]=ids; } });
-      localStorage.setItem("MKUS2",JSON.stringify(DB));
-      cloudStatus="✅ Cloud: Imepakuliwa";
-      if(DB.session.teacher) showHome();
+      var added=false;
+      data.forEach(function(row){ if(!DB.w[row.id]){DB.w[row.id]={jina:row.jina,darasa:row.darasa,mkondo:row.mkondo,sex:row.sex||"Ke",contact:row.contact||""}; added=true;}});
+      if(added){localStorage.setItem("MKUS2",JSON.stringify(DB)); cloudStatus="✅ Cloud: Imepakuliwa"; if(DB.session.teacher) showHome();}
     } else { cloudStatus="✅ Cloud: Iko tayari"; }
   }catch(e){ cloudStatus="⚠️ Cloud: Hakuna mtandao, tunatumia ya simu"; }
 }
-
-// FIX 1: PIN haihifadhiwi wazi - tunahifadhi hash tu
 function hashPin(pin){var h=0; pin=String(pin); for(var i=0;i<pin.length;i++){h=((h<<5)-h)+pin.charCodeAt(i); h=h&h} return "h"+h}
-function save(){ 
+function save(){
   localStorage.setItem("MKUS2_BACKUP", JSON.stringify(DB));
   localStorage.setItem("MKUS2", JSON.stringify(DB));
   cloudSync();
@@ -129,4 +126,4 @@ function showWanafunzi(){var list=wanafunziWaDarasa(); var h=header()+nav()+"<di
 function filterList(q){q=q.toLowerCase(); document.querySelectorAll(".item").forEach(function(e){e.style.display=e.dataset.name.toLowerCase().includes(q)?"":"none"})}
 function showAtt(date){if(date)curDate=date; var leo=curDate; var list=wanafunziWaDarasa(); var h=header()+nav()+"<div class=pad><h2>Attendance - "+DB.c.darasa+" "+DB.c.mkondo+"</h2><label>Tarehe:</label><input type=date value='"+leo+"' onchange=showAtt(this.value)>"; if(DB.h[leo])h+="<p style='background:#fff3e0;padding:10px;border-radius:8px'>Imeshajazwa: "+DB.h[leo].length+" watoro</p>"; list.forEach(function(id){var m=DB.w[id]; var chk=DB.h[leo]?(!DB.h[leo].includes(id)?"checked":""):"checked"; h+="<label class='chk'><input type=checkbox class=ck value='"+id+"' "+chk+"> "+m.jina+" - "+m.sex+"</label>"}); h+="<button class=green onclick=saveAtt()>Hifadhi Attendance "+leo+"</button><button class=orange onclick=smsWote()>SMS kwa Wazazi Wote</button></div>"+foot(); el("app").innerHTML=h}
 function saveAtt(){var leo=curDate; var waliopo=Array.from(document.querySelectorAll(".ck:checked")).map(function(e){return e.value}); var list=wanafunziWaDarasa(); var waliokosa=list.filter(function(id){return !waliopo.includes(id)}); DB.h[leo]=waliokosa; save(); alert("Attendance imehifadhiwa! Watoro: "+waliokosa.length+" - Imesave pia Cloud"); showAtt(leo)}
-function smsWote(){var leo=curDate; var watoro=DB.h[leo]||[]; if(!watoro.length){alert("Hakuna watoro leo!"); return} var orodha=watoro.map(function(id){var s=DB.w[id]; return s.jina+" - "+(s.contact||"Hana namba")}).join("\n"); if(!confirm("Watoro leo ("+watoro.length+"):\n"+orodha+"\n\nNitakufungulia SMS kwa kila mzazi mmoja baada ya mwingine. Endelea?")) return; var i=0; function next(){ if(i>=watoro.length){alert("Wazazi wote wametumiwa / wamefunguliwa!"); return} var s=DB.w[watoro[i]]; var num=(s.contact||"").replace(/[^0-9]/g,""); if(!num){ i++; next(); return } var msg=encodeURIComponent("Habari, Mwanafunzi wako "+s.jina+" hakufika shuleni leo "+leo+" - "+DB.school.name+". - MKUS"); if(confirm("Tuma kwa mzazi wa "+s.jina+" ("+num+")? "+(i+1)+"/"+watoro.length)){ window.l
+function smsWote(){var leo=curDate; var watoro=DB.h[leo]||[]; if(!watoro.length){alert("Hakuna watoro leo!"); return} var orodha=watoro.map(function(id){var s=DB.w[id]; return s.jina+" - "+(s.contact||"Hana namba")}).join("\n"); if(!confirm("Watoro leo ("+watoro.length+"):\n"+orodha+"\n\nNitakufungulia SMS kwa kila mzazi mmoja baada ya mwingine. Endelea?")) return; var i=0; function next(){ if(i>=watoro.length){alert("Wazazi wote wametumiwa / wamefunguliwa!"); return} var s=DB.w[watoro[i]]; var num=(s.contact||"").replace(/[^0-9]/g,""); if(!num){ i++; next(); return } var msg=encodeURIComponent("Habari, Mwanafunzi wako "+s.jina+" hakufika shuleni leo "+leo+" - "+DB.school.name+". - MKUS"); if(confirm("Tuma kwa mzazi wa "+s.jina+" ("+num+")? "+(i+1)+"/"+watoro.length)
