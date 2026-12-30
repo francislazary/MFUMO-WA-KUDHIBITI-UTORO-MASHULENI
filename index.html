@@ -318,41 +318,13 @@ if(!window.__fix2){
   };
 }
 function safishaMajina(){
-  var kabla=Object.keys(DB.w).length;
-  var mfano="";
-  Object.keys(DB.w).forEach(function(id){
-    var s=DB.w[id];
-    var j=(s.jina||"").trim();
-    if(!mfano && /^\d/.test(j)) mfano=j;
-    j=j.replace(/^0*\d+\s*/,"");
-    j=j.replace(/^[FM]\s+/i,"");
-    j=j.trim().replace(/\s+/g," ");
-    s.jina=j;
-  });
-  var yameonekana={}; var futwa=0;
-  Object.keys(DB.w).forEach(function(id){
-    var s=DB.w[id];
-    var key=s.jina.toLowerCase()+"|"+s.darasa+"|"+s.mkondo;
-    if(yameonekana[key]){ delete DB.w[id]; futwa++; }
-    else yameonekana[key]=id;
-  });
-  save();
-  alert("Mfano uliokuwepo: "+mfano+"\nKabla: "+kabla+" | Baada: "+Object.keys(DB.w).length+" | Rudufu zimefutwa: "+futwa+"\nSasa niko Academic, sikukupeleka Wanafunzi.");
-  showAcademic();
-}
-if(!window.__fix3b){
-  window.__fix3b=true;
-  var _oldAc3=showAcademic;
-  showAcademic=function(){
-    _oldAc3();
-    try{
-      var btn=document.createElement("button");
-      btn.textContent="Safisha Majina Yaliyopo";
-      btn.style.background="#ef6c00"; btn.style.marginTop="10px";
-      btn.onclick=safishaMajina;
-      var pad=document.querySelector(".pad"); if(pad) pad.insertBefore(btn,pad.children[2]);
-    }catch(e){}
-  };
+  var keys=Object.keys(DB.w);
+  var msg="Wapo: "+keys.length+"\n\n";
+  for(var i=0;i<3 && i<keys.length;i++){
+    var s=DB.w[keys[i]];
+    msg+="Jina=["+s.jina+"] | herufi ya kwanza code="+(s.jina? s.jina.charCodeAt(0):"hakuna")+" | keys="+Object.keys(s).join(",")+"\n\n";
+  }
+  alert(msg);
 }
 </script>
 </body>
