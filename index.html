@@ -413,28 +413,6 @@ setInterval(function(){
     }
   }catch(err){}
 },800);
-<script>
-try{
-function futaWanafunziWote(){
-  if(!confirm("Una uhakika kuwafuta WOTE?")) return;
-  if(prompt("Andika FUTA")!=="FUTA"){alert("Imeghairiwa");return;}
-  DB.w={}; DB.h={}; save();
-  alert("Wamefutwa!");
-  showAcademic();
-}
-setInterval(function(){
-  try{
-    if(document.body.innerHTML.indexOf("ACADEMIC MASTER")==-1) return;
-    if(document.body.innerHTML.indexOf("Futa Wanafunzi Wote")!=-1) return;
-    var b=document.createElement("button");
-    b.textContent="🗑️ Futa Wanafunzi Wote";
-    b.style.cssText="background:#dc2626;color:white;padding:12px;border:none;border-radius:10px;font-weight:700;margin:10px 0;width:100%";
-    b.onclick=futaWanafunziWote;
-    var pad=document.querySelector(".pad");
-    if(pad) pad.insertBefore(b,pad.children[1]);
-  }catch(e){}
-},1000);
-}catch(e){}
 </script>
 </body>
 </html>  
