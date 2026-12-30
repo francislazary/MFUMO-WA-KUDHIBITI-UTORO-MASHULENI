@@ -319,18 +319,22 @@ if(!window.__fix2){
 }
 function safishaMajina(){
   var keys=Object.keys(DB.w);
-  var msg="Wapo: "+keys.length+"\n\n";
-  for(var i=0;i<5 && i<keys.length;i++){
-    var s=DB.w[keys[i]];
-    msg+="Jina=["+s.jina+"] | code ya kwanza="+(s.jina? s.jina.charCodeAt(0):"hakuna")+" | fields="+Object.keys(s).join(",")+"\n\n";
+  var machafu=keys.filter(function(id){ return /[^A-Z ]/.test(DB.w[id].jina.charAt(0)) || /\d/.test(DB.w[id].jina); });
+  var msg="Wapo: "+keys.length+" | Machafu: "+machafu.length+"\n\n";
+  for(var i=0;i<3 && i<machafu.length;i++){
+    var s=DB.w[machafu[i]];
+    var codes="";
+    for(var k=0;k<5;k++) codes+=s.jina.charCodeAt(k)+" ";
+    msg+="Jina=["+s.jina+"]\nCodes za herufi 5 za kwanza: "+codes+"\n\n";
   }
+  if(!machafu.length) msg+="Hakuna machafu - yote ni herufi safi!";
   alert(msg);
 }
-if(!window.__fix3d){
-  window.__fix3d=true;
-  var _oldAc3d=showAcademic;
+if(!window.__fix3e){
+  window.__fix3e=true;
+  var _oldAc3e=showAcademic;
   showAcademic=function(){
-    _oldAc3d();
+    _oldAc3e();
     try{
       var btn=document.createElement("button");
       btn.textContent="Safisha Majina Yaliyopo";
