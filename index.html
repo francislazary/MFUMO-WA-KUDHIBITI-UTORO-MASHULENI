@@ -195,6 +195,36 @@ function filterList2(q){
     e.style.display = e.dataset.name.toLowerCase().includes(q) ? "" : "none";
   });
   }
+// ✅ FIX - Exit isifute shule wala mwalimu
+function doLogout(){ showHome(); }
+function logoutTeacher(){ showHome(); }
+function logout(){ showHome(); }
+function exitApp(){ showHome(); }
+
+// ✅ FIX - Cloud isifute data ya hapa kama Cloud iko tupu
+var _oldCloudLoad = cloudLoad;
+cloudLoad = function(){
+  try{
+    var oldSchool = DB.school ? DB.school.name : "";
+    _oldCloudLoad();
+    setTimeout(function(){
+      // Kama baada ya Cloud, shule imepotea lakini hapa ilikuwepo, irudishe
+      if(!DB.school.name && oldSchool){
+        var bak = localStorage.getItem("MKUS2_BACKUP");
+        if(bak){ try{ var b = JSON.parse(bak); if(b.school && b.school.name){ DB = b; save(); showHome(); } }catch(e){} }
+      }
+    }, 1500);
+  }catch(e){}
+};
+
+// ✅ FIX - Profile button ya Toka ibadilishwe kuwa Rudi Nyumbani
+function showProfile(){
+  var h = header() + nav("home") + "<div class=pad><div class=card style='text-align:center'><div class=av>FL</div><h2>"+(DB.c.jina||"")+"</h2><p>"+(DB.c.darasa||"")+" "+(DB.c.mkondo||"")+"</p><p>"+(DB.school.name||"")+"</p>";
+  h += "<button onclick=showHome()>🏠 Rudi Nyumbani</button>";
+  h += "<button class=gray onclick=showBadili()>✏️ Badilisha Mwalimu / Darasa</button>";
+  h += "<p><small>Exit haikutoi tena. Ukifunga app na kuifungua, utaingia moja kwa moja.</small></p></div></div>" + foot();
+  el("app").innerHTML = h;
+}
 </script>
 </body>
 </html>  
