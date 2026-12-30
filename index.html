@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="sw"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MKUS - Cloud</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>body{font-family:system-ui;padding:15px;background:#f0f4f8;max-width:600px;margin:auto}h1{text-align:center;color:#0d3b66}.card{background:#fff;padding:15px;border-radius:12px;margin:10px 0;box-shadow:0 2px 8px #0001}input,select,button{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}button{background:#0d3b66;color:#fff;font-weight:bold;border:none}.stu{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee}.ok{color:green;text-align:center;font-weight:bold}.tab{display:flex;gap:5px}.tab button{background:#ddd;color:#000}.tab button.active{background:#0d3b66;color:#fff}</style></head>
 <body><h1>🏫 MKUS - CLOUD</h1><p style="text-align:center;font-size:13px;color:green">● Imeunganishwa na Supabase ✅</p>
 <div class="tab"><button id="t1" class="active" onclick="show(1)">Mahudhurio</button><button id="t2" onclick="show(2)">Wanafunzi</button></div>
 <div id="p1" class="card"><h3>Chukua Mahudhurio</h3>
-<input id="code" placeholder="School Code" value="MKUS01">
+<input id="code" value="MKUS01">
 <input type="date" id="tarehe"><select id="darasa"><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option></select>
 <select id="mkondo"><option>A</option><option>B</option><option>C</option></select>
 <input id="mwalimu" placeholder="Jina la Mwalimu">
@@ -21,15 +20,18 @@
 <script>
 const URL="https://umkuspzvuweljfvbbbf.supabase.co";
 const KEY="sb_publishable_4zV1-hNz8fxZ3VGBoaVV4w_Zv4OiLZU";
-const sb=supabase.createClient(URL,KEY);
+const H={"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=representation"};
 document.getElementById('tarehe').value=new Date().toISOString().slice(0,10);
 let wanafunzi=[];
 function show(n){document.getElementById('p1').style.display=n==1?'block':'none';document.getElementById('p2').style.display=n==2?'block':'none';document.getElementById('t1').className=n==1?'active':'';document.getElementById('t2').className=n==2?'active':'';if(n==2)loadStu();}
 async function loadStu(){
-  let {data,error}=await sb.from('wanafunzi').select('*').eq('school_code',document.getElementById('code').value);
-  if(error){document.getElementById('stuList').innerHTML='Kosa: '+error.message;return;}
-  wanafunzi=data||[]; render();
-  document.getElementById('stuList').innerHTML=(data||[]).map(s=>`<div class="stu"><span>${s.jina} - ${s.darasa}${s.mkondo} (${s.sex})</span></div>`).join('')||'Hakuna wanafunzi bado';
+  try{
+    let r=await fetch(URL+"/rest/v1/wanafunzi?school_code=eq."+document.getElementById('code').value+"&select=*",{headers:H});
+    let data=await r.json();
+    if(!Array.isArray(data)){document.getElementById('stuList').innerHTML='Kosa: '+JSON.stringify(data);return;}
+    wanafunzi=data; render();
+    document.getElementById('stuList').innerHTML=data.map(s=>`<div class="stu"><span>${s.jina} - ${s.darasa}${s.mkondo} (${s.sex})</span></div>`).join('')||'Hakuna wanafunzi bado';
+  }catch(e){document.getElementById('stuList').innerHTML='Kosa mtandao: '+e.message;}
 }
 function render(){
   let d=document.getElementById('darasa').value, m=document.getElementById('mkondo').value;
@@ -40,13 +42,20 @@ function render(){
 async function addStu(){
   let j=document.getElementById('jina').value.trim(); if(!j) return alert('Weka jina');
   document.getElementById('msg2').innerText='⏳ Inatuma...';
-  let {error}=await sb.from('wanafunzi').insert({id:Date.now().toString(),school_code:document.getElementById('code').value,jina:j,darasa:document.getElementById('d2').value,mkondo:document.getElementById('m2').value,sex:document.getElementById('sex').value});
-  if(error){document.getElementById('msg2').innerText='❌ '+error.message;alert(error.message);} else {document.getElementById('msg2').innerText='✅ Ameongezwa kwenye Cloud!';document.getElementById('jina').value='';loadStu();}
+  try{
+    let r=await fetch(URL+"/rest/v1/wanafunzi",{method:"POST",headers:H,body:JSON.stringify({id:Date.now().toString(),school_code:document.getElementById('code').value,jina:j,darasa:document.getElementById('d2').value,mkondo:document.getElementById('m2').value,sex:document.getElementById('sex').value})});
+    let t=await r.text();
+    if(!r.ok){document.getElementById('msg2').innerText='❌ '+t;alert(t);return;}
+    document.getElementById('msg2').innerText='✅ Ameongezwa kwenye Cloud!';document.getElementById('jina').value='';loadStu();
+  }catch(e){document.getElementById('msg2').innerText='❌ '+e.message;alert(e.message);}
 }
 async function save(){
   let watoro=[...document.querySelectorAll('.chk')].filter(c=>!c.checked).map(c=>c.dataset.id);
-  let {error}=await sb.from('attendance').upsert({school_code:document.getElementById('code').value,tarehe:document.getElementById('tarehe').value,darasa:document.getElementById('darasa').value,mkondo:document.getElementById('mkondo').value,mwalimu:document.getElementById('mwalimu').value,watoro:watoro},{onConflict:'school_code,tarehe,darasa,mkondo'});
-  document.getElementById('msg').innerText=error?'❌ '+error.message:'✅ Imesave kwenye CLOUD! Watoro: '+watoro.length;
+  try{
+    let r=await fetch(URL+"/rest/v1/attendance?on_conflict=school_code,tarehe,darasa,mkondo",{method:"POST",headers:{...H,"Prefer":"resolution=merge-duplicates,return=representation"},body:JSON.stringify({school_code:document.getElementById('code').value,tarehe:document.getElementById('tarehe').value,darasa:document.getElementById('darasa').value,mkondo:document.getElementById('mkondo').value,mwalimu:document.getElementById('mwalimu').value,watoro:watoro})});
+    let t=await r.text();
+    document.getElementById('msg').innerText=!r.ok?'❌ '+t:'✅ Imesave kwenye CLOUD! Watoro: '+watoro.length;
+  }catch(e){document.getElementById('msg').innerText='❌ '+e.message;}
 }
 document.getElementById('darasa').onchange=render; document.getElementById('mkondo').onchange=render;
 loadStu();
