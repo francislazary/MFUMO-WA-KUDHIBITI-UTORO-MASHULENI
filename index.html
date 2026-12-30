@@ -388,28 +388,22 @@ if(!window.__fix4){
     }catch(e){}
   };
 }
-if(!window.__fix56){
-  window.__fix56=true;
-  var _oldAc56=showAcademic;
-  showAcademic=function(){
-    _oldAc56();
-    try{
-      document.querySelectorAll("button").forEach(function(b){
-        if(b.textContent.includes("Safisha Majina")) b.style.display="none";
-      });
-      document.querySelectorAll("h2,h3,h4,b,strong,div").forEach(function(e){
-        if(e.textContent.trim()==="Ingiza Wanafunzi Wote kwa Mara Moja"){
-          var card=e.closest("div");
-          for(var i=0;i<4 && card;i++){
-            if(card.querySelector("textarea")) break;
-            card=card.parentElement;
-          }
-          if(card) card.style.display="none";
+setInterval(function(){
+  try{
+    document.querySelectorAll("button").forEach(function(b){
+      if(b.textContent.includes("Safisha Majina")) b.style.display="none";
+    });
+    document.querySelectorAll("*").forEach(function(e){
+      if(e.children.length===0 && e.textContent.trim()==="Ingiza Wanafunzi Wote kwa Mara Moja"){
+        var card=e.parentElement;
+        for(var i=0;i<5 && card;i++){
+          if(card.querySelector("textarea")){ card.style.display="none"; break; }
+          card=card.parentElement;
         }
-      });
-    }catch(err){}
-  };
-}
+      }
+    });
+  }catch(err){}
+},800);
 </script>
 </body>
 </html>  
