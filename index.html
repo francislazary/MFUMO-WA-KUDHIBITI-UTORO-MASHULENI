@@ -1,5 +1,85 @@
-<!DOCTYPE html><html><body style="font-family:sans-serif;padding:20px;text-align:center">
-<h1 style="color:green">MKUS INAFANYA KAZI ✅</h1>
-<p>Kama unaona huu ujumbe, GitHub iko sawa. Tatizo lilikuwa ku-copy code ndefu.</p>
-<p>Nitakutumia code kamili kwa vipande vidogo vidogo.</p>
-</body></html>
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MKUS 1.0 PREMIUM</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#f2f5f2;margin:0}
+.box{max-width:700px;margin:auto;background:#fbfdfb;min-height:100vh;padding-bottom:20px}
+.header{background:linear-gradient(135deg,#043d22,#0a5c34 55%,#0d7a44);color:#fff;padding:18px 14px 34px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.topBar{display:flex;align-items:center;gap:12px}
+.logo{width:68px;height:68px;min-width:68px;border-radius:50%;border:3px solid #d4af37;background:#062e1a;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.logo .cap{font-size:22px}.logo .mk{color:#d4af37;font-weight:900;font-size:16px}
+.titles{flex:1}.titles h1{font-size:30px;margin:0}.titles h1 span{color:#d4af37}
+.titles .prem{color:#d4af37;font-weight:800;font-size:12px;letter-spacing:5px;border-top:1px solid #d4af37;border-bottom:1px solid #d4af37;display:inline-block;padding:2px 8px;margin-top:4px}
+.avatar{width:52px;height:52px;min-width:52px;border-radius:50%;border:3px solid #d4af37;background:#e8f5e9;color:#043d22;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center}
+.schBar{margin-top:14px;background:rgba(255,255,255,.14);padding:9px 12px;border-radius:20px;font-size:13px;display:flex;justify-content:space-between}
+.cloud{font-size:11px;background:#d4af37;color:#043d22;padding:4px 10px;border-radius:20px;font-weight:800;display:inline-block;margin-top:8px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;background:#fff;font-size:15px}
+button{width:100%;padding:12px;background:#0f6b3a;color:#fff;border:none;border-radius:10px;margin:4px 0;font-size:15px;font-weight:700;cursor:pointer}
+button.red{background:#d32f2f}button.green{background:#0f6b3a}button.orange{background:#ef6c00}button.gray{background:#666}
+.top{display:flex;gap:6px;overflow-x:auto;padding:12px}.top button{flex:0 0 auto;font-size:13px;padding:9px 14px;background:#fff;color:#333;border:1px solid #e0e0e0;border-radius:20px;width:auto;font-weight:600}.top button.on{background:#0f6b3a;color:#fff}
+.card{padding:14px;margin:10px 12px;border-radius:18px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06);border:1px solid #e8e8e8}
+.classCard{border:2px solid #f0d98a;background:linear-gradient(180deg,#fff,#fffdf0)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.grid2 small{color:#888;font-size:12px}.grid2 b{font-size:14px}
+.rings{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 12px;margin-top:6px}
+.ringCard{background:#fff;border-radius:18px;padding:12px 6px;text-align:center;border:1px solid #eee}
+.menuRow{display:flex;align-items:center;gap:12px;padding:13px 12px;margin:8px 12px;background:#fff;border-radius:14px;border:1px solid #eee;cursor:pointer}
+.menuRow b{font-size:15px}.menuRow small{color:#888}.menuRow .ic{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:23px;color:#fff}
+.menuRow .badge{margin-left:auto;padding:6px 10px;border-radius:8px;color:#fff;font-size:12px;font-weight:800}.menuRow .arr{color:#bbb;font-size:22px;margin-left:8px}
+.chk{padding:10px;background:#fff;margin:5px 12px;border-radius:10px;display:block;border:1px solid #eee}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #ddd;padding:8px}th{background:#0a4d2a;color:#fff}
+.pad{padding:0 12px}.danger{border:2px dashed #d32f2f;background:#fff5f5}
+.secTitle{display:flex;justify-content:space-between;align-items:center;padding:0 12px;margin-top:14px}.secTitle b{font-size:17px;color:#043d22}.secTitle button{width:auto;font-size:12px;padding:7px 12px;background:#fff;color:#333;border:1px solid #ddd}
+.contact{margin:14px 12px;background:#1a2e22;color:#fff;border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px}
+</style>
+</head>
+<body>
+<div class="box" id="app"></div>
+<script>
+var DB={}; try{DB=JSON.parse(localStorage.getItem("MKUS2")||"{}")}catch(e){DB={}}
+if(!DB.w)DB.w={}; if(!DB.h)DB.h={}; if(!DB.req)DB.req=[]; if(!DB.school)DB.school={}; if(!DB.c)DB.c={}; if(!DB.coord)DB.coord={}; if(!DB.session)DB.session={};
+var curDate=new Date().toISOString().slice(0,10);
+var SUPA_URL="https://umkuspvzuwejljfvbbbf.supabase.co";
+var SUPA_KEY="sb_publishable_4zV1-hNz8fxZ3VGBoaVV4w_Zv4OiLZU";
+var SUPA_H={"apikey":SUPA_KEY,"Authorization":"Bearer "+SUPA_KEY,"Content-Type":"application/json"};
+var cloudStatus="⏳ Cloud inaunganishwa..."; var syncing=false;
+function initials(){var n=(DB.c.jina||"FL").trim().split(" "); if(n.length>=2) return (n[0][0]+n[1][0]).toUpperCase(); return (n[0].slice(0,2)).toUpperCase();}
+function cloudSync(){
+  try{
+    if(!DB.school.code || syncing) return;
+    if(Object.keys(DB.w).length===0 && Object.keys(DB.h).length===0) return;
+    syncing=true; var code=DB.school.code;
+    var stuRows=Object.keys(DB.w).map(function(id){var s=DB.w[id]; return {id:id,school_code:code,jina:s.jina,darasa:s.darasa,mkondo:s.mkondo,sex:s.sex||"Ke",contact:s.contact||""}});
+    var attRows=Object.keys(DB.h).map(function(d){var names=(DB.h[d]||[]).map(function(id){return DB.w[id]?DB.w[id].jina:id}); return {school_code:code,tarehe:d,darasa:(DB.c.darasa||"Form 1"),mkondo:(DB.c.mkondo||"A"),mwalimu:(DB.c.jina||""),watoro:names}});
+    var jobs=[];
+    if(stuRows.length) jobs.push(fetch(SUPA_URL+"/rest/v1/wanafunzi?on_conflict=id",{method:"POST",headers:{"apikey":SUPA_KEY,"Authorization":"Bearer "+SUPA_KEY,"Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(stuRows)}));
+    if(attRows.length) jobs.push(fetch(SUPA_URL+"/rest/v1/attendance?on_conflict=school_code,tarehe,darasa,mkondo",{method:"POST",headers:{"apikey":SUPA_KEY,"Authorization":"Bearer "+SUPA_KEY,"Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(attRows)}));
+    if(!jobs.length){syncing=false; return;}
+    Promise.all(jobs).then(function(){cloudStatus="✅ Cloud: Imesave"; syncing=false;}).catch(function(){cloudStatus="⚠️ Cloud: Imeshindwa"; syncing=false;});
+  }catch(e){syncing=false;}
+}
+async function cloudLoad(){
+  if(!DB.school.code) return;
+  try{
+    var r=await fetch(SUPA_URL+"/rest/v1/wanafunzi?school_code=eq."+encodeURIComponent(DB.school.code)+"&select=*",{headers:SUPA_H});
+    var data=await r.json();
+    if(Array.isArray(data) && data.length){ var added=false; data.forEach(function(row){ if(!DB.w[row.id]){DB.w[row.id]={jina:row.jina,darasa:row.darasa,mkondo:row.mkondo,sex:row.sex||"Ke",contact:row.contact||""}; added=true;}}); if(added){localStorage.setItem("MKUS2",JSON.stringify(DB)); cloudStatus="✅ Cloud: Imepakuliwa"; if(DB.session.teacher) showHome();} }
+    else cloudStatus="✅ Cloud: Iko tayari";
+  }catch(e){ cloudStatus="⚠️ Cloud: Hakuna mtandao"; }
+}
+function hashPin(pin){var h=0; pin=String(pin); for(var i=0;i<pin.length;i++){h=((h<<5)-h)+pin.charCodeAt(i); h=h&h} return "h"+h}
+function save(){ localStorage.setItem("MKUS2_BACKUP", JSON.stringify(DB)); localStorage.setItem("MKUS2", JSON.stringify(DB)); cloudSync(); }
+function el(id){return document.getElementById(id)}
+function uid(){return "S"+Date.now().toString(36)+Math.floor(Math.random()*999)}
+function darasaList(){return ["Form 1","Form 2","Form 3","Form 4","Form 5","Form 6"]}
+function hesabuWatoro(){ var t={}; Object.keys(DB.h).forEach(function(d){ (DB.h[d]||[]).forEach(function(id){ t[id]=(t[id]||0)+1 }) }); return t }
+function onyo(s){if(s>=10)return"ONDO LA 3 - SUGU"; if(s>=5)return"ONDO LA 2"; if(s>=3)return"ONDO LA 1"; return"Ucheleweshaji"}
+function wanafunziWaDarasa(){ return Object.keys(DB.w).filter(function(id){ var s=DB.w[id]; if(DB.c.darasa && s.darasa!==DB.c.darasa) return false; if(DB.c.mkondo && s.mkondo!==DB.c.mkondo) return false; return true }).sort(function(a,b){return DB.w[a].jina.localeCompare(DB.w[b].jina)}) }
+function darasaKiswahili(d){var m={"Form 1":"Darasa la Kidato cha Kwanza","Form 2":"Darasa la Kidato cha Pili","Form 3":"Darasa la Kidato cha Tatu","Form 4":"Darasa la Kidato cha Nne","Form 5":"Darasa la Kidato cha Tano","Form 6":"Darasa la Kidato cha Sita"}; return m[d]||d;}
+function header(){return "<div class=header><div class=topBar><div class=logo><span class=cap>👑</span><span class=mk>MKC</span></div><div class=titles><h1>MKUS <span>1.0</span></h1><span class=prem>— PREMIUM —</span></div><div class=avatar>"+initials()+"</div></div><div class=schBar><span>📍 "+(DB.school.name||"Sinon Secondary School")+" - "+(DB.school.mkoa||"Arusha")+"</span><span>⌄</span></div><span class=cloud>"+cloudStatus+"</span></div>"}
+function nav(cur){function b(n,f,t){return "<button class='"+(cur==n?"on":"")+"' onclick="+f+">"+t+"</button>"} return "<div class=top>"+b("home","showHome()","🏠 Nyumbani")+b("w","showWanafunzi()","👥 Wanafunzi")+b("a","showAtt()","📋 Attendance")+b("wt","showWatoro()","🏃 Watoro")+b("r","showRipoti()","📊 Ripoti")+b("u","showUongozi()","🛡️ Uongozi")+b("ac","showAcademicLogin()","🎓 Academic")+"</div>"}
+function foot(){return "<div class=pad style='text-align:center;color:#888;font-size:11px;padding:14px'>MKUS 1.0 PREMIUM - Francis Lazary | Sinon SS</div>"}
+function contactBar(){return "<div class=contact><div style='width:42px;height:42px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:22px'>📞</div><div style='flex:1'><small>Contact Admin</small><br><b>0710111269</b></div><div style='font-size:20px'>✎</div></div>"}
+// SEHEMU 2 ITAFUATA HAPA
