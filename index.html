@@ -413,36 +413,39 @@ setInterval(function(){
     }
   }catch(err){}
 },800);
-</script>
 <script>
-// FUTA WOTE - SALAMA
 function futaWanafunziWote(){
   if(!confirm("Una uhakika unataka kuwafuta wanafunzi WOTE?")) return;
   var t = prompt("Andika FUTA ili kuendelea");
   if(t !== "FUTA"){ alert("Imeghairiwa"); return; }
-  var keys = Object.keys(localStorage);
-  for(var i=0;i<keys.length;i++){
-    var k = keys[i].toLowerCase();
-    if(k.indexOf("student")!==-1 || k.indexOf("wanafunzi")!==-1){
-      localStorage.removeItem(keys[i]);
-    }
-  }
-  alert("Wamefutwa!");
-  location.reload();
+  // Futa local
+  DB.w = {};
+  DB.h = {};
+  DB.req = [];
+  save();
+  // Futa Cloud pia - ili wasirudi tena
+  try{
+    fetch(SUPA_URL+"/rest/v1/wanafunzi?school_code=eq."+encodeURIComponent(DB.school.code),{method:"DELETE",headers:SUPA_H});
+    fetch(SUPA_URL+"/rest/v1/attendance?school_code=eq."+encodeURIComponent(DB.school.code),{method:"DELETE",headers:SUPA_H});
+  }catch(e){}
+  alert("Wanafunzi wote wamefutwa - Local na Cloud!");
+  showAcademic();
 }
-setTimeout(function(){
-  var btns = document.querySelectorAll("button");
-  for(var i=0;i<btns.length;i++){
-    if(btns[i].textContent.indexOf("Ingiza kutoka Excel")!==-1){
-      var b = document.createElement("button");
-      b.textContent = "🗑️ Futa Wanafunzi Wote";
-      b.style.cssText = "background:#dc2626;color:white;padding:10px 14px;border:none;border-radius:8px;font-weight:700;margin-top:8px;display:block;width:100%";
-      b.onclick = futaWanafunziWote;
-      btns[i].parentNode.insertBefore(b, btns[i].nextSibling);
-      break;
-    }
-  }
-},1000);
+if(!window.__fixClearAll){
+  window.__fixClearAll = true;
+  var _oldAcClear = showAcademic;
+  showAcademic = function(){
+    _oldAcClear();
+    try{
+      var btn = document.createElement("button");
+      btn.textContent = "🗑️ Futa Wanafunzi Wote";
+      btn.style.cssText = "background:#dc2626;color:white;padding:12px;border:none;border-radius:10px;font-weight:700;margin:10px 0;width:100%";
+      btn.onclick = futaWanafunziWote;
+      var pad = document.querySelector(".pad");
+      if(pad) pad.insertBefore(btn, pad.children[1]);
+    }catch(e){}
+  };
+}
 </script>
 </body>
 </html>  
