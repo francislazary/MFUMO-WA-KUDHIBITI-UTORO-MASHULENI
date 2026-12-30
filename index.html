@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MKUS 1.0 PREMIUM</title>
+<title>Mfumo wa Kudhibiti Utoro Shuleni 1.0 PREMIUM</title>
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#f2f5f2;margin:0}
 .box{max-width:700px;margin:auto;background:#fbfdfb;min-height:100vh;padding-bottom:20px}
@@ -75,7 +75,7 @@ function el(id){return document.getElementById(id)}
 function uid(){return "S"+Date.now().toString(36)+Math.floor(Math.random()*999)}
 function darasaList(){return ["Form 1","Form 2","Form 3","Form 4","Form 5","Form 6"]}
 function hesabuWatoro(){ var t={}; Object.keys(DB.h).forEach(function(d){ (DB.h[d]||[]).forEach(function(id){ t[id]=(t[id]||0)+1 }) }); return t }
-function onyo(s){if(s>=10)return"ONDO LA 3 - SUGU"; if(s>=5)return"ONDO LA 2"; if(s>=3)return"ONDO LA 1"; return"Ucheleweshaji"}
+function onyo(s){if(s>=10)return"ONYO LA 3 - SUGU"; if(s>=5)return"ONYO LA 2"; if(s>=3)return"ONYO LA 1"; return"Ucheleweshaji"}
 function wanafunziWaDarasa(){ return Object.keys(DB.w).filter(function(id){ var s=DB.w[id]; if(DB.c.darasa && s.darasa!==DB.c.darasa) return false; if(DB.c.mkondo && s.mkondo!==DB.c.mkondo) return false; return true }).sort(function(a,b){return DB.w[a].jina.localeCompare(DB.w[b].jina)}) }
 function darasaKiswahili(d){var m={"Form 1":"Darasa la Kidato cha Kwanza","Form 2":"Darasa la Kidato cha Pili","Form 3":"Darasa la Kidato cha Tatu","Form 4":"Darasa la Kidato cha Nne","Form 5":"Darasa la Kidato cha Tano","Form 6":"Darasa la Kidato cha Sita"}; return m[d]||d;}
 function header(){return "<div class=header><div class=topBar><div class=logo><span class=cap>👑</span><span class=mk>MKC</span></div><div class=titles><h1>MKUS <span>1.0</span></h1><span class=prem>— PREMIUM —</span></div><div class=avatar>"+initials()+"</div></div><div class=schBar><span>📍 "+(DB.school.name||"Sinon Secondary School")+" - "+(DB.school.mkoa||"Arusha")+"</span><span>⌄</span></div><span class=cloud>"+cloudStatus+"</span></div>"}
@@ -136,7 +136,6 @@ function showHome(){
   h+="<div class='menuRow' onclick=showUongozi()><div class=ic style='background:#0f6b3a'>🛡️</div><div><b>Ripoti ya Uongozi</b><br><small>Ripoti kwa uongozi wa shule</small></div><div class=arr>›</div></div>";
   h+="<div class='menuRow' onclick=showAcademicLogin()><div class=ic style='background:#ef6c00'>🎓</div><div><b>Academic Master</b><br><small>Masomo, mitihani na matokeo</small></div><div class=arr>›</div></div>";
   h+=contactBar();
-  h+="<div class='card danger'><h3 style='color:#d32f2f;margin:0'>⚠️ Eneo Hatari</h3><p>Ukibonyeza hapa, data yote itafutwa kwenye simu hii.</p><button class=red onclick=clearAllData()>🗑️ FUTA DATA YOTE - Jisajili Upya</button></div>";
   el("app").innerHTML=h+foot();
 }
 // SEHEMU 3 ITAFUATA HAPA
