@@ -320,11 +320,25 @@ if(!window.__fix2){
 function safishaMajina(){
   var keys=Object.keys(DB.w);
   var msg="Wapo: "+keys.length+"\n\n";
-  for(var i=0;i<3 && i<keys.length;i++){
+  for(var i=0;i<5 && i<keys.length;i++){
     var s=DB.w[keys[i]];
-    msg+="Jina=["+s.jina+"] | herufi ya kwanza code="+(s.jina? s.jina.charCodeAt(0):"hakuna")+" | keys="+Object.keys(s).join(",")+"\n\n";
+    msg+="Jina=["+s.jina+"] | code ya kwanza="+(s.jina? s.jina.charCodeAt(0):"hakuna")+" | fields="+Object.keys(s).join(",")+"\n\n";
   }
   alert(msg);
+}
+if(!window.__fix3d){
+  window.__fix3d=true;
+  var _oldAc3d=showAcademic;
+  showAcademic=function(){
+    _oldAc3d();
+    try{
+      var btn=document.createElement("button");
+      btn.textContent="Safisha Majina Yaliyopo";
+      btn.style.background="#ef6c00"; btn.style.marginTop="10px";
+      btn.onclick=safishaMajina;
+      var pad=document.querySelector(".pad"); if(pad) pad.insertBefore(btn,pad.children[2]);
+    }catch(e){}
+  };
 }
 </script>
 </body>
