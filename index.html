@@ -253,6 +253,70 @@ function saveStudentEdit(id){
   s.sex=el("eSex").value; s.contact=el("eContact").value.trim();
   save(); alert("Imehifadhiwa!"); showWanafunzi();
 }
+var _pasteData=[];
+function showAcademicPaste(){
+  var h=header()+nav("ac")+"<div class=pad><h2>Ingiza kutoka Excel</h2>";
+  h+="<p><small>Copy nguzo za SEX na FULL NAME tu kutoka Excel, Paste hapa chini.</small></p>";
+  h+="<select id=pDar>"+darasaList().map(function(d){return "<option>"+d+"</option>"}).join("")+"</select>";
+  h+="<select id=pMk>"+"ABCDEFGHIJ".split("").map(function(c){return "<option value='"+c+"'>Mkondo "+c+"</option>"}).join("")+"</select>";
+  h+="<textarea id=pasteBox rows=6 placeholder='Paste hapa...'></textarea>";
+  h+="<button onclick=previewPaste()>Angalia Table Kwanza</button>";
+  h+="<div id=pastePreview></div>";
+  h+="<button class=gray onclick=showAcademic()>Rudi kwa Academic</button></div>"+foot();
+  el("app").innerHTML=h;
+}
+function previewPaste(){
+  var txt=el("pasteBox").value.trim();
+  if(!txt) return alert("Kwanza paste majina!");
+  _pasteData=[];
+  txt.split("\n").forEach(function(line){
+    line=line.trim(); if(!line) return;
+    if(/S\/N|CANDIDATE|FULL NAME|FORM TWO|FTNA|SINON/i.test(line)) return;
+    var parts=line.split("\t");
+    if(parts.length<2) parts=line.split(/\s{2,}|\t|,/);
+    var sex="",jina="";
+    for(var i=0;i<parts.length;i++){
+      var p=(parts[i]||"").trim();
+      if(/^(F|FEMALE|KE|K)$/i.test(p)){sex="Ke"; jina=parts.slice(i+1).join(" ").trim(); break;}
+      if(/^(M|MALE|ME)$/i.test(p)){sex="Me"; jina=parts.slice(i+1).join(" ").trim(); break;}
+    }
+    if(!jina){
+      var m=line.match(/\b([FM])\b\s+(.+)$/i);
+      if(m){sex=m[1].toUpperCase()=="F"?"Ke":"Me"; jina=m[2].trim();}
+    }
+    if(jina){
+      jina=jina.replace(/^\d+\s*[FM]?\s*/i,"").replace(/^\d+\s+/,"").replace(/\s+\d+(\s+\d+)*\s*$/,"").trim();
+      if(jina.length>2) _pasteData.push({jina:jina,sex:sex||"Ke",contact:""});
+    }
+  });
+  if(!_pasteData.length) return alert("Sikuelewa. Chagua SEX na FULL NAME tu.");
+  var h="<h3>Preview ("+_pasteData.length+")</h3><table><tr><th>SN</th><th>NAME</th><th>SEX</th></tr>";
+  _pasteData.forEach(function(s,i){h+="<tr><td>"+(i+1)+"</td><td>"+s.jina+"</td><td>"+s.sex+"</td></tr>";});
+  h+="</table><button class=green onclick=doPasteImport()>Ingiza Wote "+_pasteData.length+"</button>";
+  el("pastePreview").innerHTML=h;
+}
+function doPasteImport(){
+  var dar=el("pDar").value,mk=el("pMk").value,n=0,waliopo=0;
+  _pasteData.forEach(function(s){
+    var exists=Object.keys(DB.w).some(function(id){return DB.w[id].jina.toLowerCase()==s.jina.toLowerCase() && DB.w[id].darasa==dar && DB.w[id].mkondo==mk;});
+    if(!exists){var id=uid(); DB.w[id]={jina:s.jina,sex:s.sex,contact:"",mkondo:mk,darasa:dar}; n++;} else waliopo++;
+  });
+  save(); alert(n+" wameingia "+dar+" "+mk+" | Waliokuwepo: "+waliopo); showAcademic();
+}
+if(!window.__fix2){
+  window.__fix2=true;
+  var _oldAcademic=showAcademic;
+  showAcademic=function(){
+    _oldAcademic();
+    try{
+      var btn=document.createElement("button");
+      btn.textContent="Ingiza kutoka Excel (Copy-Paste)";
+      btn.style.background="#1a73e8"; btn.style.marginTop="10px";
+      btn.onclick=showAcademicPaste;
+      var pad=document.querySelector(".pad"); if(pad) pad.insertBefore(btn,pad.children[1]);
+    }catch(e){}
+  };
+}
 </script>
 </body>
 </html>  
