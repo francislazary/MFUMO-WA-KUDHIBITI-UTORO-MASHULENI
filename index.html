@@ -225,27 +225,22 @@ function showProfile(){
   h += "<p><small>Exit haikutoi tena. Ukifunga app na kuifungua, utaingia moja kwa moja.</small></p></div></div>" + foot();
   el("app").innerHTML = h;
 }
-// ============================================
-// ✅ FIX KUBWA 1 - ACADEMIC: COPY KUTOKA EXCEL + PREVIEW
-// ✅ FIX KUBWA 2 - MWALIMU: EDIT LAKINI SIO FUTA
-// Weka hii mara 1 tu mwishoni kabla ya </script>
-// ============================================
+// ANZA HAPA - Weka kabla ya </script>
 var _pasteData = [];
+if(!window.__fixExcelEdit){
+window.__fixExcelEdit = true;
 
-// --- 1A. Ukurasa wa Paste ---
 function showAcademicPaste(){
-  var h = header()+nav("ac")+"<div class=pad><h2>📋 Ingiza Wanafunzi kutoka Excel</h2>";
-  h+="<p><small><b>Jinsi ya kufanya:</b><br>1. Kwenye Excel, chagua nguzo za <b>SEX na FULL NAME</b> tu (C na D)<br>2. Copy<br>3. Paste hapa chini<br>4. Angalia Table, halafu Ingiza</small></p>";
+  var h = header()+nav("ac")+"<div class=pad><h2>Ingiza Wanafunzi kutoka Excel</h2>";
+  h+="<p><small>1. Kwenye Excel, chagua nguzo za SEX na FULL NAME tu (C na D)<br>2. Copy<br>3. Paste hapa chini<br>4. Angalia Table, halafu Ingiza</small></p>";
   h+="<select id=pDar>"+darasaList().map(function(d){return "<option>"+d+"</option>"}).join("")+"</select>";
   h+="<select id=pMk>"+"ABCDEFGHIJ".split("").map(function(c){return "<option value='"+c+"'>Mkondo "+c+"</option>"}).join("")+"</select>";
-  h+="<textarea id=pasteBox rows=6 placeholder='Paste hapa kutoka Excel...&#10;Mfano:&#10;F  AALIYA YAYAA SEWANDO&#10;F  ABIGAEL LUCAS FRANSIS'></textarea>";
-  h+="<button onclick=previewPaste()>👀 Angalia Table Kwanza</button>";
+  h+="<textarea id=pasteBox rows=6 placeholder='Paste hapa kutoka Excel...'></textarea>";
+  h+="<button onclick=previewPaste()>Angalia Table Kwanza</button>";
   h+="<div id=pastePreview></div>";
   h+="<button class=gray onclick=showAcademic()>Rudi kwa Academic</button></div>"+foot();
   el("app").innerHTML=h;
 }
-
-// --- 1B. Parser Mahiri - Inaelewa file ya mitihani (S/N, CAND NO, SEX, FULL NAME, alama) ---
 function previewPaste(){
   var txt = el("pasteBox").value.trim();
   if(!txt) return alert("Kwanza paste majina kutoka Excel!");
@@ -272,13 +267,12 @@ function previewPaste(){
     }
   });
   if(!_pasteData.length) return alert("Sikuelewa. Chagua nguzo za SEX na FULL NAME tu, halafu Copy.");
-  var h="<h3>Preview ("+_pasteData.length+") - Hakiki: Jina na Sex ziko sawa?</h3><table><tr><th>SN</th><th>NAME</th><th>SEX</th><th>CONTACT</th></tr>";
+  var h="<h3>Preview ("+_pasteData.length+") - Hakiki Jina na Sex</h3><table><tr><th>SN</th><th>NAME</th><th>SEX</th><th>CONTACT</th></tr>";
   _pasteData.forEach(function(s,i){ h+="<tr><td>"+(i+1)+"</td><td>"+s.jina+"</td><td>"+s.sex+"</td><td>-</td></tr>"; });
-  h+="</table><button class=green onclick=doPasteImport()>✅ Ingiza Wote "+_pasteData.length+"</button>";
+  h+="</table><button class=green onclick=doPasteImport()>Ingiza Wote "+_pasteData.length+"</button>";
   el("pastePreview").innerHTML=h;
 }
 
-// --- 1C. Ingiza Wote ---
 function doPasteImport(){
   var dar=el("pDar").value, mk=el("pMk").value, n=0, waliopo=0;
   _pasteData.forEach(function(s){
@@ -289,59 +283,25 @@ function doPasteImport(){
   showAcademic();
 }
 
-// --- 1D. Ongeza Button ya Excel kwenye Academic ---
 var _oldAcademic = showAcademic;
 showAcademic = function(){
   _oldAcademic();
   try{
+    if(document.querySelector("#btnExcel")) return;
     var btn=document.createElement("button");
-    btn.textContent="📋 Ingiza kutoka Excel (Copy-Paste)";
+    btn.id="btnExcel";
+    btn.textContent="Ingiza kutoka Excel (Copy-Paste)";
     btn.style.background="#1a73e8"; btn.style.marginTop="10px";
     btn.onclick=showAcademicPaste;
     var pad=document.querySelector(".pad"); if(pad) pad.insertBefore(btn, pad.children[1]);
   }catch(e){}
 };
 
-// ============================================
-// --- 2A. MWALIMU: Orodha na Button ya Edit (Hakuna Futa) ---
 function showWanafunzi(){
   var list=wanafunziWaDarasa();
   var h=header()+nav("w")+"<div class=pad><h2>Wanafunzi - "+DB.c.darasa+" "+DB.c.mkondo+" ("+list.length+")</h2>";
   h+="<input placeholder='Tafuta...' oninput=filterList2(this.value)>";
-  h+="<table><tr><th>SN</th><th>NAME</th><th>SEX</th><th>CONTACT</th><th>EDIT</th></tr>";
-  list.forEach(function(id,i){
-    var s=DB.w[id]||{};
-    h+="<tr class='item2' data-name='"+(s.jina||"")+"'><td>"+(i+1)+"</td><td><b>"+(s.jina||"-")+"</b></td><td>"+(s.sex||"-")+"</td><td>"+(s.contact||"-")+"</td><td><button style='width:auto;padding:6px 10px;background:#1a73e8;font-size:12px' onclick=editStudent('"+id+"')>✏️ Edit</button></td></tr>";
-  });
-  h+="</table><p><small>⚠️ Mwalimu anaweza ku-Edit tu. Kufuta ni kazi ya Academic Master.</small></p></div>"+foot();
-  el("app").innerHTML=h;
-}
-function filterList2(q){
-  q=(q||"").toLowerCase();
-  document.querySelectorAll(".item2").forEach(function(e){
-    e.style.display = e.dataset.name.toLowerCase().includes(q) ? "" : "none";
-  });
-}
-
-// --- 2B. Fomu ya Edit ---
-function editStudent(id){
-  var s=DB.w[id]; if(!s) return;
-  var h=header()+nav("w")+"<div class=pad><h2>✏️ Edit - "+s.jina+"</h2>";
-  h+="<label>Jina Kamili</label><input id=eJina value='"+s.jina+"'>";
-  h+="<label>Jinsia</label><select id=eSex><option value='Ke' "+(s.sex=="Ke"?"selected":"")+">Ke - Mwanamke</option><option value='Me' "+(s.sex=="Me"?"selected":"")+">Me - Mwanaume</option></select>";
-  h+="<label>Contact ya Mzazi</label><input id=eContact value='"+(s.contact||"")+"' placeholder='0755...'>";
-  h+="<button class=green onclick=saveStudentEdit('"+id+"')>💾 Hifadhi</button><button class=gray onclick=showWanafunzi()>Ghairi</button></div>"+foot();
-  el("app").innerHTML=h;
-}
-function saveStudentEdit(id){
-  var s=DB.w[id]; if(!s) return;
-  s.jina=el("eJina").value.trim(); if(!s.jina) return alert("Jina haliwezi kuwa tupu!");
-  s.sex=el("eSex").value; s.contact=el("eContact").value.trim();
-  save(); alert("Taarifa za "+s.jina+" zimehifadhiwa!"); showWanafunzi();
-}
-// ============================================
-// MWISHO WA FIX - Usisahau kuweka ?v=120 ukifungua
-// ============================================
+  h+="<table><tr><th>SN</th><th>NAME</th><th>SEX</th><th>
 </script>
 </body>
 </html>  
