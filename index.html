@@ -393,15 +393,6 @@ setInterval(function(){
     document.querySelectorAll("button").forEach(function(b){
       if(b.textContent.includes("Safisha Majina")) b.style.display="none";
     });
-    document.querySelectorAll("*").forEach(function(e){
-      if(e.children.length===0 && e.textContent.trim()==="Ingiza Wanafunzi Wote kwa Mara Moja"){
-        var card=e.parentElement;
-        for(var i=0;i<5 && card;i++){
-          if(card.querySelector("textarea")){ card.style.display="none"; break; }
-          card=card.parentElement;
-        }
-      }
-    });
   }catch(err){}
 },800);
 </script>
