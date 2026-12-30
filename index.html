@@ -353,6 +353,41 @@ if(!window.__fix3f){
     }catch(e){}
   };
 }
+function chujaAcademic(){
+  var d=el("fDar").value, m=el("fMk").value;
+  var rows=document.querySelectorAll("#acTable tr");
+  var wapo=0;
+  rows.forEach(function(r,i){
+    if(i==0) return;
+    var cells=r.querySelectorAll("td");
+    if(cells.length<4) return;
+    var dar=cells[1].textContent.trim();
+    var mk=cells[2].textContent.trim();
+    var onyesha=(d=="Wote"||dar==d)&&(m=="Wote"||mk==m);
+    r.style.display=onyesha?"":"none";
+    if(onyesha) wapo++;
+  });
+  var lbl=el("fHesabu"); if(lbl) lbl.textContent="Wanaonyeshwa: "+wapo;
+}
+if(!window.__fix4){
+  window.__fix4=true;
+  var _oldAc4=showAcademic;
+  showAcademic=function(){
+    _oldAc4();
+    try{
+      var pad=document.querySelector(".pad"); if(!pad) return;
+      var div=document.createElement("div");
+      div.style.cssText="background:#e8f0fe;padding:10px;border-radius:8px;margin:10px 0";
+      div.innerHTML="<b>Chuja kwa Darasa:</b> "+
+        "<select id=fDar onchange=chujaAcademic()><option>Wote</option>"+darasaList().map(function(x){return "<option>"+x+"</option>"}).join("")+"</select> "+
+        "<select id=fMk onchange=chujaAcademic()><option>Wote</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select> "+
+        "<span id=fHesabu style='font-weight:bold;margin-left:8px'></span>";
+      pad.insertBefore(div,pad.children[1]);
+      var tbl=pad.querySelector("table"); if(tbl) tbl.id="acTable";
+      chujaAcademic();
+    }catch(e){}
+  };
+}
 </script>
 </body>
 </html>  
