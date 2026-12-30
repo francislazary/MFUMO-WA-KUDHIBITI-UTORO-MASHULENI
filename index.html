@@ -162,10 +162,8 @@ function showHome(){
 function clearAllData(){ if(!confirm("UNA UHAKIKA? Data yote itafutwa! Kwanza fanya Export Backup.")) return; if(prompt("Andika FUTA ili kuthibitisha:")!=="FUTA") return; localStorage.removeItem("MKUS2"); localStorage.removeItem("MKUS2_BACKUP"); DB={w:{},h:{},req:[],school:{},c:{},coord:{},session:{},schools:[],smsLog:[]}; location.reload() }
 function showBadili(){var h=header()+nav("home")+"<div class=pad><h2>Badilisha Darasa</h2><select id=dr2>"+darasaList().map(function(d){return "<option "+(DB.c.darasa==d?"selected":"")+">"+d+"</option>"}).join("")+"</select><select id=mk2>"+"ABCDEFGHIJ".split("").map(function(c){return "<option "+(DB.c.mkondo==c?"selected":"")+" value='"+c+"'>Mkondo "+c+"</option>"}).join("")+"</select><input id=mj2 value='"+(DB.c.jina||"")+"'><input id=coordName placeholder='Jina la Coord - mfano Gladness Mbise' value='"+(DB.coord.name||"")+"'><button onclick=doBadili()>Badilisha Tu</button><button class=gray onclick=showHome()>Ghairi</button></div>"+foot(); el("app").innerHTML=h}
 function doBadili(){DB.c={jina:el("mj2").value,darasa:el("dr2").value,mkondo:el("mk2").value}; if(el("coordName")) DB.coord={name:el("coordName").value}; save(); showHome()}
-// ✅ WANAFUNZI - Sasa Table: SN / NAME / SEX /
- function showAtt(date){if(date)curDate=date; var leo=curDate; var list=wanafunziWaDarasa(); var h=header()+nav("a")+"<div class=pad><h2>Attendance - "+DB.c.darasa+" "+DB.c.mkondo+"</h2><label>Tarehe:</label><input type=date value='"+leo+"' onchange=showAtt(this.value)>"; if(DB.h[leo])h+="<p style='background:#fff3e0;padding:10px;border-radius:8px'>Imeshajazwa: "+DB.h[leo].length+" watoro</p>"; list.forEach(function(id){var m=DB.w[id]; var chk=DB.h[leo]?(!DB.h[leo].includes(id)?"checked":""):"checked"; h+="<label class='chk'><input type=checkbox class=ck value='"+id+"' "+chk+"> "+m.jina+" - "+m.sex+" | "+(m.contact||"")+"</label>"}); h+="<button class=green onclick=saveAtt()>Hifadhi Attendance "+leo+"</button><button class=orange onclick=smsWote()>SMS kwa Wazazi wa WATORO TU</button><p><small>✅ SMS huenda kwa watoro tu, sio wote.</small></p></div>"+foot(); el("app").innerHTML=h}
+function showAtt(date){if(date)curDate=date; var leo=curDate; var list=wanafunziWaDarasa(); var h=header()+nav("a")+"<div class=pad><h2>Attendance - "+DB.c.darasa+" "+DB.c.mkondo+"</h2><label>Tarehe:</label><input type=date value='"+leo+"' onchange=showAtt(this.value)>"; if(DB.h[leo])h+="<p style='background:#fff3e0;padding:10px;border-radius:8px'>Imeshajazwa: "+DB.h[leo].length+" watoro</p>"; list.forEach(function(id){var m=DB.w[id]; var chk=DB.h[leo]?(!DB.h[leo].includes(id)?"checked":""):"checked"; h+="<label class='chk'><input type=checkbox class=ck value='"+id+"' "+chk+"> "+m.jina+" - "+m.sex+" | "+(m.contact||"")+"</label>"}); h+="<button class=green onclick=saveAtt()>Hifadhi Attendance "+leo+"</button><button class=orange onclick=smsWote()>SMS kwa Wazazi wa WATORO TU</button><p><small>✅ SMS huenda kwa watoro tu, sio wote.</small></p></div>"+foot(); el("app").innerHTML=h}
 function saveAtt(){var leo=curDate; var waliopo=Array.from(document.querySelectorAll(".ck:checked")).map(function(e){return e.value}); var list=wanafunziWaDarasa(); var waliokosa=list.filter(function(id){return !waliopo.includes(id)}); DB.h[leo]=waliokosa; save(); alert("Attendance imehifadhiwa! Watoro: "+waliokosa.length+" - Imesave pia Cloud"); showAtt(leo)}
-// ✅ IMEHAKIKIWA - SMS ni WATORO TU (DB.h[leo] tu)
 function smsWote(){var leo=curDate; var watoro=DB.h[leo]||[]; if(!watoro.length){alert("Hakuna watoro leo! SMS haijatumwa kwa yeyote."); return} var already=DB.smsLog.some(function(l){return l.key===leo+"_"+DB.c.darasa+"_"+DB.c.mkondo}); if(already && !confirm("Umeshatuma SMS leo kwa darasa hili. Utume tena?")) return; var orodha=watoro.map(function(id){var s=DB.w[id]; return s.jina+" - "+(s.contact||"Hana namba")}).join("\n"); if(!confirm("UHAKIKI - Watoro TU ("+watoro.length+"):\n"+orodha+"\n\nNitakufungulia SMS kwa kila mzazi mmoja baada ya mwingine. Endelea?")) return; DB.smsLog.push({key:leo+"_"+DB.c.darasa+"_"+DB.c.mkondo,date:new Date().toLocaleString(),count:watoro.length}); save(); var i=0; function next(){ if(i>=watoro.length){alert("Wazazi wa watoro wote wametumiwa!"); return} var s=DB.w[watoro[i]]; var num=(s.contact||"").replace(/[^0-9]/g,""); if(!num){ i++; next(); return } var msg=encodeURIComponent("Habari, Mwanafunzi wako "+s.jina+" hakufika shuleni leo "+leo+" - "+DB.school.name+". - MKUS"); if(confirm("Tuma kwa mzazi wa "+s.jina+" ("+num+")? "+(i+1)+"/"+watoro.length)){ window.location.href="sms:"+num+"?body="+msg } i++; setTimeout(next, 800); } next(); }
 function showWatoro(){var tMap=hesabuWatoro(); var h=header()+nav("wt")+"<div class=pad><h2>Watoro - Wote</h2>"; var ids=Object.keys(tMap).sort(function(a,b){return tMap[b]-tMap[a]}); if(!ids.length)h+="<p>Hakuna watoro bado.</p>"; ids.forEach(function(id){var s=DB.w[id]; if(!s) return; h+="<div class=card><b>"+s.jina+"</b> - "+s.darasa+" "+s.mkondo+"<br>Siku alizokosa: <b>"+tMap[id]+"</b> | "+onyo(tMap[id])+"</div>"}); el("app").innerHTML=h+"</div>"+foot()}
 function showRipoti(){var tMap=hesabuWatoro(); var total=Object.keys(DB.w).length; var leo=curDate; var watoroLeo=DB.h[leo]?DB.h[leo].length:0; var h=header()+nav("r")+"<div class=pad><h2>Ripoti ya Mwezi</h2><p>Wanafunzi wote: <b>"+total+"</b></p><p>Watoro leo: <b>"+watoroLeo+"</b></p><p>Jumla ya siku za utoro (zote): <b>"+Object.values(tMap).reduce(function(a,b){return a+b},0)+"</b></p></div>"+foot(); el("app").innerHTML=h} 
@@ -174,7 +172,6 @@ function importData(e){var f=e.target.files[0]; if(!f) return; var r=new FileRea
 try{
   if(!DB.school.name){showSetup()} else if(!DB.session.teacher){showTeacherLogin()} else {showHome(); cloudLoad();}
 }catch(e){ document.getElementById("app").innerHTML="<div style='padding:20px;color:red'>Kosa la kuanza: "+e.message+"</div>"; }
-// ✅ FIX - Wanafunzi button
 function showWanafunzi(){
   try{
     var list=wanafunziWaDarasa();
@@ -195,13 +192,11 @@ function filterList2(q){
     e.style.display = e.dataset.name.toLowerCase().includes(q) ? "" : "none";
   });
   }
-// ✅ FIX - Exit isifute shule wala mwalimu
 function doLogout(){ showHome(); }
 function logoutTeacher(){ showHome(); }
 function logout(){ showHome(); }
 function exitApp(){ showHome(); }
 
-// ✅ FIX - Cloud isifute data ya hapa kama Cloud iko tupu
 var _oldCloudLoad = cloudLoad;
 cloudLoad = function(){
   try{
@@ -217,7 +212,6 @@ cloudLoad = function(){
   }catch(e){}
 };
 
-// ✅ FIX - Profile button ya Toka ibadilishwe kuwa Rudi Nyumbani
 function showProfile(){
   var h = header() + nav("home") + "<div class=pad><div class=card style='text-align:center'><div class=av>FL</div><h2>"+(DB.c.jina||"")+"</h2><p>"+(DB.c.darasa||"")+" "+(DB.c.mkondo||"")+"</p><p>"+(DB.school.name||"")+"</p>";
   h += "<button onclick=showHome()>🏠 Rudi Nyumbani</button>";
@@ -225,7 +219,6 @@ function showProfile(){
   h += "<p><small>Exit haikutoi tena. Ukifunga app na kuifungua, utaingia moja kwa moja.</small></p></div></div>" + foot();
   el("app").innerHTML = h;
 }
-// ANZA HAPA - Weka kabla ya </script>
 var _pasteData = [];
 if(!window.__fixExcelEdit){
 window.__fixExcelEdit = true;
