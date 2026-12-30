@@ -395,6 +395,24 @@ setInterval(function(){
     });
   }catch(err){}
 },800);
+setInterval(function(){
+  try{
+    var pangaBtn = null;
+    document.querySelectorAll("button").forEach(function(b){
+      if(b.textContent.trim()==="Panga Wanafunzi Hawa") pangaBtn=b;
+    });
+    if(pangaBtn){
+      pangaBtn.style.display="none";
+      var card = pangaBtn.parentElement;
+      if(card && !card.querySelector("table")){
+        card.querySelectorAll("textarea, select, h2, h3, h4, label").forEach(function(el){
+          el.style.display="none";
+        });
+        card.style.display="none";
+      }
+    }
+  }catch(err){}
+},800);
 </script>
 </body>
 </html>  
