@@ -318,23 +318,32 @@ if(!window.__fix2){
   };
 }
 function safishaMajina(){
-  var keys=Object.keys(DB.w);
-  var machafu=keys.filter(function(id){ return /[^A-Z ]/.test(DB.w[id].jina.charAt(0)) || /\d/.test(DB.w[id].jina); });
-  var msg="Wapo: "+keys.length+" | Machafu: "+machafu.length+"\n\n";
-  for(var i=0;i<3 && i<machafu.length;i++){
-    var s=DB.w[machafu[i]];
-    var codes="";
-    for(var k=0;k<5;k++) codes+=s.jina.charCodeAt(k)+" ";
-    msg+="Jina=["+s.jina+"]\nCodes za herufi 5 za kwanza: "+codes+"\n\n";
-  }
-  if(!machafu.length) msg+="Hakuna machafu - yote ni herufi safi!";
-  alert(msg);
+  var kabla=Object.keys(DB.w).length;
+  Object.keys(DB.w).forEach(function(id){
+    var s=DB.w[id];
+    var j=(s.jina||"").trim();
+    j=j.replace(/^[O0\s]*\d+\s*[FM]\s+/i,"");
+    j=j.replace(/^[O0\s]*\d+\s+/,"");
+    j=j.replace(/^[FM]\s+/i,"");
+    j=j.trim().replace(/\s+/g," ");
+    s.jina=j;
+  });
+  var yameonekana={}; var futwa=0;
+  Object.keys(DB.w).forEach(function(id){
+    var s=DB.w[id];
+    var key=s.jina.toLowerCase()+"|"+s.darasa+"|"+s.mkondo;
+    if(yameonekana[key]){ delete DB.w[id]; futwa++; }
+    else yameonekana[key]=id;
+  });
+  save();
+  alert("Kabla: "+kabla+" | Baada: "+Object.keys(DB.w).length+" | Rudufu zimefutwa: "+futwa+"\nAngalia list - OO285 F zimeondoka?");
+  showAcademic();
 }
-if(!window.__fix3e){
-  window.__fix3e=true;
-  var _oldAc3e=showAcademic;
+if(!window.__fix3f){
+  window.__fix3f=true;
+  var _oldAc3f=showAcademic;
   showAcademic=function(){
-    _oldAc3e();
+    _oldAc3f();
     try{
       var btn=document.createElement("button");
       btn.textContent="Safisha Majina Yaliyopo";
