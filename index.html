@@ -414,38 +414,27 @@ setInterval(function(){
   }catch(err){}
 },800);
 <script>
+try{
 function futaWanafunziWote(){
-  if(!confirm("Una uhakika unataka kuwafuta wanafunzi WOTE?")) return;
-  var t = prompt("Andika FUTA ili kuendelea");
-  if(t !== "FUTA"){ alert("Imeghairiwa"); return; }
-  // Futa local
-  DB.w = {};
-  DB.h = {};
-  DB.req = [];
-  save();
-  // Futa Cloud pia - ili wasirudi tena
-  try{
-    fetch(SUPA_URL+"/rest/v1/wanafunzi?school_code=eq."+encodeURIComponent(DB.school.code),{method:"DELETE",headers:SUPA_H});
-    fetch(SUPA_URL+"/rest/v1/attendance?school_code=eq."+encodeURIComponent(DB.school.code),{method:"DELETE",headers:SUPA_H});
-  }catch(e){}
-  alert("Wanafunzi wote wamefutwa - Local na Cloud!");
+  if(!confirm("Una uhakika kuwafuta WOTE?")) return;
+  if(prompt("Andika FUTA")!=="FUTA"){alert("Imeghairiwa");return;}
+  DB.w={}; DB.h={}; save();
+  alert("Wamefutwa!");
   showAcademic();
 }
-if(!window.__fixClearAll){
-  window.__fixClearAll = true;
-  var _oldAcClear = showAcademic;
-  showAcademic = function(){
-    _oldAcClear();
-    try{
-      var btn = document.createElement("button");
-      btn.textContent = "🗑️ Futa Wanafunzi Wote";
-      btn.style.cssText = "background:#dc2626;color:white;padding:12px;border:none;border-radius:10px;font-weight:700;margin:10px 0;width:100%";
-      btn.onclick = futaWanafunziWote;
-      var pad = document.querySelector(".pad");
-      if(pad) pad.insertBefore(btn, pad.children[1]);
-    }catch(e){}
-  };
-}
+setInterval(function(){
+  try{
+    if(document.body.innerHTML.indexOf("ACADEMIC MASTER")==-1) return;
+    if(document.body.innerHTML.indexOf("Futa Wanafunzi Wote")!=-1) return;
+    var b=document.createElement("button");
+    b.textContent="🗑️ Futa Wanafunzi Wote";
+    b.style.cssText="background:#dc2626;color:white;padding:12px;border:none;border-radius:10px;font-weight:700;margin:10px 0;width:100%";
+    b.onclick=futaWanafunziWote;
+    var pad=document.querySelector(".pad");
+    if(pad) pad.insertBefore(b,pad.children[1]);
+  }catch(e){}
+},1000);
+}catch(e){}
 </script>
 </body>
 </html>  
