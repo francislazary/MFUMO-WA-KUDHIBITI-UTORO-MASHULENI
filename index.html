@@ -317,6 +317,36 @@ if(!window.__fix2){
     }catch(e){}
   };
 }
+function safishaMajina(){
+  var safishwa=0, futwa=0;
+  var yameonekana={};
+  Object.keys(DB.w).forEach(function(id){
+    var s=DB.w[id];
+    var jinaJipya=(s.jina||"").replace(/^\d+\s*[FM]\s+/i,"").replace(/^\d+\s+/,"").replace(/^[FM]\s+/i,"").replace(/\s+\d+(\s+\d+)*\s*$/,"").trim();
+    jinaJipya=jinaJipya.replace(/\s+/g," ");
+    if(jinaJipya!==s.jina){ s.jina=jinaJipya; safishwa++; }
+    var key=(s.jina.toLowerCase()+"|"+s.darasa+"|"+s.mkondo);
+    if(yameonekana[key]){ delete DB.w[id]; futwa++; }
+    else yameonekana[key]=id;
+  });
+  save();
+  alert("Imesafishwa: "+safishwa+" | Rudufu zimefutwa: "+futwa+" | Sasa wapo: "+Object.keys(DB.w).length);
+  showWanafunzi();
+}
+if(!window.__fix3){
+  window.__fix3=true;
+  var _oldAc2=showAcademic;
+  showAcademic=function(){
+    _oldAc2();
+    try{
+      var btn=document.createElement("button");
+      btn.textContent="Safisha Majina Yaliyopo (Ondoa 00285 F)";
+      btn.style.background="#ef6c00"; btn.style.marginTop="10px";
+      btn.onclick=safishaMajina;
+      var pad=document.querySelector(".pad"); if(pad) pad.insertBefore(btn,pad.children[2]);
+    }catch(e){}
+  };
+}
 </script>
 </body>
 </html>  
