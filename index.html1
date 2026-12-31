@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mfumo wa Kudhibiti Utoro Shuleni 1.0 PREMIUM</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#043d22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MKUS">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#f2f5f2;margin:0;color:#1b2a1e}
+.box{max-width:700px;margin:auto;background:#fbfdfb;min-height:100vh;padding-bottom:20px}
+.header{background:linear-gradient(135deg,#043d22,#0a5c34 55%,#0d7a44);color:#fff;padding:18px 14px 30px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.topBar{display:flex;align-items:center;gap:12px}
+.logo{width:64px;height:64px;min-width:64px;border-radius:50%;border:3px solid #d4af37;background:#062e1a;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.logo .cap{font-size:20px}.logo .mk{color:#d4af37;font-weight:900;font-size:15px}
+.titles{flex:1}.titles h1{font-size:17px;margin:0;line-height:1.2;letter-spacing:.5px}.titles h1 span{color:#d4af37}
+.titles .prem{color:#d4af37;font-weight:800;font-size:11px;letter-spacing:4px;border-top:1px solid #d4af37;border-bottom:1px solid #d4af37;display:inline-block;padding:2px 8px;margin-top:4px}
+.avatar{width:48px;height:48px;min-width:48px;border-radius:50%;border:3px solid #d4af37;background:#e8f5e9;color:#043d22;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center}
+.schBar{margin-top:12px;background:rgba(255,255,255,.14);padding:8px 12px;border-radius:20px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.cloud{font-size:11px;background:#d4af37;color:#043d22;padding:4px 10px;border-radius:20px;font-weight:800;display:inline-block;margin-top:8px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;background:#fff;font-size:15px}
+button{width:100%;padding:12px;background:#0f6b3a;color:#fff;border:none;border-radius:10px;margin:4px 0;font-size:15px;font-weight:700;cursor:pointer}
+button.red{background:#d32f2f}button.green{background:#0f6b3a}button.orange{background:#ef6c00}button.gray{background:#666}button.blue{background:#1a73e8}
+.top{display:flex;gap:6px;overflow-x:auto;padding:12px}.top button{flex:0 0 auto;font-size:13px;padding:9px 14px;background:#fff;color:#333;border:1px solid #e0e0e0;border-radius:20px;width:auto;font-weight:600}.top button.on{background:#0f6b3a;color:#fff}
+.card{padding:14px;margin:10px 12px;border-radius:18px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06);border:1px solid #e8e8e8}
+.classCard{border:2px solid #f0d98a;background:linear-gradient(180deg,#fff,#fffdf0)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.grid2 small{color:#888;font-size:12px}.grid2 b{font-size:14px}
+.rings{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 12px;margin-top:6px}
+.ringCard{background:#fff;border-radius:18px;padding:12px 6px;text-align:center;border:1px solid #eee}
+.menuRow{display:flex;align-items:center;gap:12px;padding:13px 12px;margin:8px 12px;background:#fff;border-radius:14px;border:1px solid #eee;cursor:pointer}
+.menuRow b{font-size:15px}.menuRow small{color:#888}.menuRow .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff}
+.menuRow .badge{margin-left:auto;padding:6px 10px;border-radius:8px;color:#fff;font-size:12px;font-weight:800}.menuRow .arr{color:#bbb;font-size:22px;margin-left:8px}
+.chk{padding:10px;background:#fff;margin:5px 0;border-radius:10px;display:flex;align-items:center;gap:10px;border:1px solid #eee}
+.chk input[type=checkbox]{width:20px;height:20px;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;margin:8px 0}th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#0a4d2a;color:#fff}
+.pad{padding:0 12px}.danger{border:2px dashed #d32f2f;background:#fff5f5}
+.secTitle{display:flex;justify-content:space-between;align-items:center;padding:0 12px;margin-top:14px}.secTitle b{font-size:17px;color:#043d22}.secTitle button{width:auto;font-size:12px;padding:7px 12px;background:#fff;color:#333;border:1px solid #ddd}
+.contact{margin:14px 12px;background:#1a2e22;color:#fff;border-radius:16px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#printArea{display:none}
+@media print{body{background:#fff}.box,.header,.top,.contact{display:none!important}#printArea{display:block!important;padding:10px}}
+</style>
+</head>
+<body>
+<div class="box" id="app"></div>
+<div id="printArea"></div>
+
+<script>
+// ==================== 1. STATE & CONFIG ====================
+var DB = {};
+try { DB = JSON.parse(localStorage.getItem("MKUS2") || "{}"); } catch(e) { DB = {}; }
+if (!DB.w) DB.w = {};
+if (!DB.h) DB.h = {};
+if (!DB.req) DB.req = [];
+if (!DB.school) DB.school = {};
+if (!DB.c) DB.c = {};
+if (!DB.coord) DB.coord = {};
+if (!DB.session) DB.session = {};
+if (!DB.schools) DB.schools = [];
+if (!DB.smsLog) DB.smsLog = [];
+if (DB.school.code && !DB.schools.some(function(s){ return s.code === DB.school.code; })) {
+  DB.schools.push({ name: DB.school.name, mkoa: DB.school.mkoa || "", code: DB.school.code, active: true });
+}
+
+var curDate = new Date().toISOString().slice(0, 10);
+var SUPA_URL = "https://umkuspvzuwejljfvbbbf.supabase.co";
+var SUPA_KEY = "sb_publishable_4zV1-hNz8fxZ3VGBoaVV4w_Zv4OiLZU";
+var SUPA_H = { "apikey": SUPA_KEY, "Authorization": "Bearer " + SUPA_KEY, "Content-Type": "application/json" };
+var cloudStatus = "⏳ Cloud inaunganishwa...";
+var syncing = false;
+var _pasteData = [];
+var _wikiQueue = [];
+var _wikiIndex = 0;
+
+// ==================== 2. DATA CLEANING & HELPERS ====================
+function escapeHtml(v) {
+  return String(v == null ? "" : v)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function cleanStudentName(raw) {
+  if (!raw) return "";
+  var s = String(raw)
+    .replace(/[\u200B-\u200D\uFEFF]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  // Remove exam/index prefixes like "S0123", "O0285 F", "12."
+  s = s.replace(/^(?:S\/?N|NO\.?|CANDIDATE)?\s*[SO0]?\d{1,5}\s*[-.)]?\s+/i, "");
+  // Remove leading single-letter gender markers if followed by a name
+  s = s.replace(/^(?:[FM]|KE|ME)\s+(?=[A-Za-z])/i, "");
+  s = s.replace(/\s+/g, " ").trim();
+  return s.split(" ").map(function(part) {
+    if (!part) return "";
+    if (/^[A-Z]{1,2}\.?$/.test(part)) return part.toUpperCase();
+    return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
+  }).join(" ");
+}
+
+function normalizeTzPhone(raw) {
+  if (!raw) return "";
+  var digits = String(raw).replace(/\D/g, "");
+  if (digits.startsWith("00255")) digits = digits.slice(2);
+  if (digits.startsWith("0") && digits.length === 10) digits = "255" + digits.slice(1);
+  if (digits.length === 9 && /^[67]\d{8}$/.test(digits)) digits = "255" + digits;
+  return /^255[67]\d{8}$/.test(digits) ? digits : "";
+}
+
+function cleanPhone(p) {
+  return normalizeTzPhone(p);
+}
+
+function normalizeSex(raw) {
+  var v = String(raw || "").trim().toUpperCase();
+  if (["M", "ME", "MALE", "MWANAUME"].indexOf(v) !== -1) return "Me";
+  if (["F", "KE", "K", "FEMALE", "MWANAMKE"].indexOf(v) !== -1) return "Ke";
+  return "Ke";
+}
+
+function cleanStudentsDB(db) {
+  var w = db.w || {};
+  var canonicalByKey = {};
+  var idRemap = {};
+  var report = { totalBefore: 0, totalAfter: 0, mergedDuplicates: 0, invalidPhones: 0, emptyNamesRemoved: 0 };
+  var ids = Object.keys(w);
+  report.totalBefore = ids.length;
+
+  ids.forEach(function(id) {
+    var s = w[id] || {};
+    var jina = cleanStudentName(s.jina);
+    var darasa = String(s.darasa || "").trim();
+    var mkondo = String(s.mkondo || "").trim().toUpperCase();
+    var sex = normalizeSex(s.sex);
+    var rawContact = String(s.contact || "").trim();
+    var contact = normalizeTzPhone(rawContact);
+
+    if (rawContact && !contact) report.invalidPhones++;
+    if (!jina) {
+      delete w[id];
+      report.emptyNamesRemoved++;
+      return;
+    }
+
+    var key = jina.toLowerCase() + "|" + darasa.toLowerCase() + "|" + mkondo.toLowerCase();
+    if (canonicalByKey[key]) {
+      var keepId = canonicalByKey[key];
+      if (!w[keepId].contact && contact) w[keepId].contact = contact;
+      idRemap[id] = keepId;
+      report.mergedDuplicates++;
+      return;
+    }
+
+    canonicalByKey[key] = id;
+    w[id] = { jina: jina, darasa: darasa, mkondo: mkondo, sex: sex, contact: contact || rawContact };
+  });
+
+  Object.keys(idRemap).forEach(function(dupId) {
+    if (dupId !== idRemap[dupId]) delete w[dupId];
+  });
+
+  if (db.h && typeof db.h === "object") {
+    Object.keys(db.h).forEach(function(dateKey) {
+      var arr = Array.isArray(db.h[dateKey]) ? db.h[dateKey] : [];
+      var seen = {};
+      var cleaned = [];
+      arr.forEach(function(id) {
+        var mapped = idRemap[id] || id;
+        if (w[mapped] && !seen[mapped]) {
+          seen[mapped] = true;
+          cleaned.push(mapped);
+        }
+      });
+      db.h[dateKey] = cleaned;
+    });
+  }
+
+  report.totalAfter = Object.keys(w).length;
+  return report;
+}
+
+function el(id) { return document.getElementById(id); }
+function uid() { return "S" + Date.now().toString(36) + Math.floor(Math.random() * 999); }
+function hashPin(pin) { var h = 0; pin = String(pin); for (var i = 0; i < pin.length; i++) { h = ((h << 5) - h) + pin.charCodeAt(i); h = h & h; } return "h" + h; }
+function darasaList() { return ["Form 1", "Form 2", "Form 3", "Form 4", "Form 5", "Form 6"]; }
+function darasaKiswahili(d) {
+  var m = { "Form 1": "Darasa la Kidato cha Kwanza", "Form 2": "Darasa la Kidato cha Pili", "Form 3": "Darasa la Kidato cha Tatu", "Form 4": "Darasa la Kidato cha Nne", "Form 5": "Darasa la Kidato cha Tano", "Form 6": "Darasa la Kidato cha Sita" };
+  return m[d] || d;
+}
+function initials() {
+  var n = (DB.c.jina || "FL").trim().split(" ").filter(Boolean);
+  if (n.length >= 2) return (n[0][0] + n[1][0]).toUpperCase();
+  return (n[0] || "FL").slice(0, 2).toUpperCase();
+}
+function hesabuWatoro() {
+  var t = {};
+  Object.keys(DB.h).forEach(function(d) { (DB.h[d] || []).forEach(function(id) { t[id] = (t[id] || 0) + 1; }); });
+  return t;
+}
+function onyo(s) {
+  if (s >= 10) return "ONYO LA 3 - SUGU";
+  if (s >= 5) return "ONYO LA 2";
+  if (s >= 3) return "ONYO LA 1";
+  return "Ucheleweshaji";
+}
+function wanafunziWaDarasa() {
+  return Object.keys(DB.w).filter(function(id) {
+    var s = DB.w[id];
+    if (DB.c.darasa && s.darasa !== DB.c.darasa) return false;
+    if (DB.c.mkondo && s.mkondo !== DB.c.mkondo) return false;
+    return true;
+  }).sort(function(a, b) { return (DB.w[a].jina || "").localeCompare(DB.w[b].jina || ""); });
+}
+
+// ==================== 3. STORAGE & SUPABASE CLOUD SYNC ====================
+function save() {
+  localStorage.setItem("MKUS2_BACKUP", JSON.stringify(DB));
+  localStorage.setItem("MKUS2", JSON.stringify(DB));
+  cloudSync();
+}
+
+function cloudSync() {
+  try {
+    if (!DB.school.code || syncing) return;
+    if (Object.keys(DB.w).length === 0 && Object.keys(DB.h).length === 0) return;
+    syncing = true;
+    var code = DB.school.code;
+    var stuRows = Object.keys(DB.w).map(function(id) {
+      var s = DB.w[id];
+      return { id: id, school_code: code, jina: s.jina, darasa: s.darasa, mkondo: s.mkondo, sex: s.sex || "Ke", contact: s.contact || "" };
+    });
+    var attRows = Object.keys(DB.h).map(function(d) {
+      var names = (DB.h[d] || []).map(function(id) { return DB.w[id] ? DB.w[id].jina : id; });
+      return { school_code: code, tarehe: d, darasa: (DB.c.darasa || "Form 1"), mkondo: (DB.c.mkondo || "A"), mwalimu: (DB.c.jina || ""), watoro: names };
+    });
+    var jobs = [];
+    if (stuRows.length) {
+      jobs.push(fetch(SUPA_URL + "/rest/v1/wanafunzi?on_conflict=id", {
+        method: "POST",
+        headers: { "apikey": SUPA_KEY, "Authorization": "Bearer " + SUPA_KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify(stuRows)
+      }));
+    }
+    if (attRows.length) {
+      jobs.push(fetch(SUPA_URL + "/rest/v1/attendance?on_conflict=school_code,tarehe,darasa,mkondo", {
+        method: "POST",
+        headers: { "apikey": SUPA_KEY, "Authorization": "Bearer " + SUPA_KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify(attRows)
+      }));
+    }
+    if (!jobs.length) { syncing = false; return; }
+    Promise.all(jobs).then(function() {
+      cloudStatus = "✅ Cloud: Imesave";
+      syncing = false;
+      updateCloudBadge();
+    }).catch(function() {
+      cloudStatus = "⚠️ Cloud: Imeshindwa";
+      syncing = false;
+      updateCloudBadge();
+    });
+  } catch(e) { syncing = false; }
+}
+
+async function cloudLoad() {
+  if (!DB.school.code) return;
+  try {
+    var r = await fetch(SUPA_URL + "/rest/v1/wanafunzi?school_code=eq." + encodeURIComponent(DB.school.code) + "&select=*", { headers: SUPA_H });
+    var data = await r.json();
+    if (Array.isArray(data) && data.length) {
+      var added = false;
+      data.forEach(function(row) {
+        if (!DB.w[row.id]) {
+          DB.w[row.id] = {
+            jina: cleanStudentName(row.jina),
+            darasa: String(row.darasa || "").trim(),
+            mkondo: String(row.mkondo || "").trim().toUpperCase(),
+            sex: normalizeSex(row.sex),
+            contact: normalizeTzPhone(row.contact) || String(row.contact || "").trim()
+          };
+          added = true;
+        }
+      });
+      if (added) {
+        cleanStudentsDB(DB);
+        localStorage.setItem("MKUS2", JSON.stringify(DB));
+        cloudStatus = "✅ Cloud: Imepakuliwa";
+        if (DB.session.teacher) showHome();
+      } else {
+        cloudStatus = "✅ Cloud: Iko tayari";
+      }
+    } else {
+      cloudStatus = "✅ Cloud: Iko tayari";
+    }
+    updateCloudBadge();
+  } catch(e) {
+    cloudStatus = "⚠️ Cloud: Hakuna mtandao";
+    updateCloudBadge();
+  }
+}
+
+function updateCloudBadge() {
+  var b = document.querySelector(".cloud");
+  if (b) b.textContent = cloudStatus;
+}
+
+// ==================== 4. LAYOUT COMPONENTS ====================
+function header() {
+  return "<div class='header'><div class='topBar'>"
+    + "<div class='logo'><span class='cap'>👑</span><span class='mk'>MKUS</span></div>"
+    + "<div class='titles'><h1>MFUMO WA KUDHIBITI<br>UTORO SHULENI <span>1.0</span></h1><span class='prem'>— PREMIUM —</span></div>"
+    + "<div style='text-align:center'><div class='avatar' onclick='doLogout()' style='cursor:pointer' title='Gusa kutoka - Exit'>" + escapeHtml(initials()) + "</div>"
+    + "<small onclick='doLogout()' style='color:#d4af37;font-size:10px;cursor:pointer;font-weight:800'>Exit ✖</small></div></div>"
+    + "<div class='schBar'><span>📍 " + escapeHtml(DB.school.name || "Sinon Secondary School") + " - " + escapeHtml(DB.school.mkoa || "Arusha") + "</span><span>⌄</span></div>"
+    + "<span class='cloud'>" + escapeHtml(cloudStatus) + "</span></div>";
+}
+
+function nav(cur) {
+  function b(n, f, t) { return "<button class='" + (cur == n ? "on" : "") + "' onclick='" + f + "'>" + t + "</button>"; }
+  return "<div class='top'>" + b("home", "showHome()", "🏠 Nyumbani") + b("w", "showWanafunzi()", "👥 Wanafunzi") + b("a", "showAtt()", "📋 Attendance") + b("wt", "showWatoro()", "🏃 Watoro") + b("r", "showRipoti()", "📊 Ripoti") + b("u", "showUongozi()", "🛡️ Uongozi") + b("ac", "showAcademicLogin()", "🎓 Academic") + "</div>";
+}
+
+function foot() {
+  return "<div class='pad' style='text-align:center;color:#888;font-size:11px;padding:14px'>Mfumo wa Kudhibiti Utoro Shuleni 1.0 PREMIUM • © 2027</div>";
+}
+
+function contactBar() {
+  var msg = "Habari MKUS Admin, mimi ni " + (DB.school.name || "Shule") + " naomba msaada";
+  return "<div class='contact'>"
+    + "<div onclick=\"window.open('https://wa.me/255710111269?text='+encodeURIComponent('" + msg.replace(/'/g, "") + "'),'_blank')\" style='display:flex;align-items:center;gap:10px;flex:1;cursor:pointer'>"
+    + "<div style='width:42px;height:42px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:22px'>📞</div>"
+    + "<div><small>Contact Admin</small><br><b>0710111269</b><br><small style='color:#25D366'>Gusa - WhatsApp ↗</small></div></div>"
+    + "<div onclick='showDanger()' style='width:50px;height:50px;border-radius:50%;background:#d32f2f;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;border:3px solid #fff' title='Futa Data'>🗑️</div>"
+    + "<div onclick='showAdminLogin()' style='flex:1;display:flex;flex-direction:column;align-items:flex-end;cursor:pointer'>"
+    + "<div style='width:42px;height:42px;border-radius:10px;background:#d4af37;display:flex;align-items:center;justify-content:center;font-size:18px;color:#043d22;font-weight:900'>&lt;/&gt;</div><small>MKUS Owner</small></div></div>";
+}
+
+// ==================== 5. AUTH & SETUP ====================
+function showGate() {
+  el("app").innerHTML = "<div style='min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(180deg,#0a3d2a,#0f6b3a);padding:20px'>"
+    + "<div style='background:#fff;border-radius:26px;padding:36px 24px 28px;width:100%;max-width:380px;text-align:center;box-shadow:0 25px 50px rgba(0,0,0,0.35)'>"
+    + "<div style='font-size:60px'>🎓</div>"
+    + "<h1 style='margin:6px 0 2px;font-size:40px;letter-spacing:6px;color:#0a3d2a'>MKUS</h1>"
+    + "<p style='color:#666;margin:0;font-size:15px;line-height:1.5'>Mfumo wa Kudhibiti<br><b style='color:#0a3d2a'>Utoro Shuleni</b></p>"
+    + "<div style='height:1px;background:#eee;margin:22px 0'></div>"
+    + "<p style='color:#888;font-size:13px;margin:0 0 18px'>Karibu! Chagua kuingia:</p>"
+    + "<button onclick='showTeacherLogin()' style='padding:15px;border-radius:14px;font-size:17px;background:#0a3d2a;margin-bottom:10px'>👩‍🏫 LOGIN - Mwalimu</button>"
+    + "<button onclick='showAdminLogin()' style='padding:14px;border-radius:14px;font-size:16px;background:#f0f0f0;color:#333'>🔐 ADMIN - Mmiliki</button>"
+    + (!DB.school.name ? "<button onclick='showSetup()' style='margin-top:10px;background:#e8f5e9;color:#0a3d2a;font-size:13px'>➕ Sajili Shule Mpya (Mara ya Kwanza)</button>" : "")
+    + "<p style='margin:18px 0 0;font-size:12px;color:#aaa'>Shule • Walimu • Wanafunzi • Utoro</p>"
+    + "</div><div style='color:#fff;opacity:0.9;margin-top:18px;font-size:13px'>MKUS • © 2027</div></div>";
+}
+
+function showSetup() {
+  el("app").innerHTML = header() + "<div class='pad'><div class='card'><h3 style='text-align:center'>Sajili Shule - Mara ya Kwanza</h3>"
+    + "<input id='sn' placeholder='Jina la Shule - mfano Sinon SS'>"
+    + "<input id='sm' placeholder='Mkoa - mfano Arusha'>"
+    + "<input id='sc' placeholder='Code ya Shule - mfano SINON-2026'><hr>"
+    + "<h4>PIN ya Mmiliki (siri)</h4><input id='sp' type='password' placeholder='PIN ya Mmiliki'>"
+    + "<h4>PIN ya Academic Master</h4><input id='sap' type='password' placeholder='PIN ya Academic Master'>"
+    + "<button onclick='doSetup()'>Sajili Shule - Anza</button>"
+    + "<button class='gray' onclick='showGate()'>Rudi</button></div></div>" + foot();
+}
+
+function doSetup() {
+  var sn = el("sn").value.trim(), sm = el("sm").value.trim(), sc = el("sc").value.trim().toUpperCase();
+  if (!sn || !sc) return alert("Jaza Jina na Code ya Shule!");
+  if (!el("sp").value || !el("sap").value) return alert("Weka PIN zote mbili!");
+  DB.school = { name: sn, mkoa: sm, code: sc };
+  DB.ownerHash = hashPin(el("sp").value);
+  DB.academicHash = hashPin(el("sap").value);
+  DB.schools = [{ name: sn, mkoa: sm, code: sc, active: true }];
+  save();
+  alert("Shule imesajiliw
