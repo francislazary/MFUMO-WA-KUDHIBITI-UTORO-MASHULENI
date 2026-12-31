@@ -689,6 +689,38 @@ function doTeacherLogin(){
     alert("KOSA: " + e.message);
   }
 }
+function header(){
+  return "<div class=header><div class=topBar><div class=logo><span class=cap>👑</span><span class=mk>MKUS</span></div>"
+    + "<div class=titles><h1>MFUMO WA KUDHIBITI<br>UTORO SHULENI <span>1.0</span></h1><span class=prem>— PREMIUM —</span></div>"
+    + "<div style='text-align:center'><div class=avatar onclick=doLogout() style='cursor:pointer' title='Gusa kutoka - Exit'>"+initials()+"</div>"
+    + "<small onclick=doLogout() style='color:#d4af37;font-size:10px;cursor:pointer;font-weight:800'>Exit ✖</small></div></div>"
+    + "<div class=schBar><span>📍 "+(DB.school.name||"Sinon Secondary School")+" - "+(DB.school.mkoa||"Arusha")+"</span><span>⌄</span></div>"
+    + "<span class=cloud>"+cloudStatus+"</span></div>";
+}
+function doLogout(){
+  if(!confirm("Toka? "+(DB.c.jina||"Mwalimu"))) return;
+  DB.session = {};
+  DB.c = {};
+  save();
+  showGate();
+}
+function logoutTeacher(){ doLogout(); }
+function logout(){ doLogout(); }
+function exitApp(){ doLogout(); }
+function doTeacherLogin(){
+  var n = el("tname") ? el("tname").value.trim() : (el("tjina") ? el("tjina").value.trim() : "");
+  var code = el("tcode").value.trim().toUpperCase();
+  if(!n){ alert("Andika Jina la Mwalimu!"); return; }
+  if(!code){ alert("Andika Code ya Shule!"); return; }
+  var found = DB.schools ? DB.schools.find(function(s){ return s.code===code; }) : null;
+  if(found && found.active===false){ alert("Hii Code IMEZIMWA na Mmiliki!"); return; }
+  if(!found && DB.school.code && DB.school.code!==code){ alert("Code ya Shule SI SAHIHI!"); return; }
+  if(found){ DB.school = {name:found.name, mkoa:found.mkoa||"", code:found.code}; }
+  // Hifadhi darasa/mkondo wa zamani kama alishakuwepo, usimfutie
+  DB.c = {jina:n, darasa:(DB.c && DB.c.darasa) || "Form 1", mkondo:(DB.c && DB.c.mkondo) || "A"};
+  DB.session.teacher = true;
+  save(); cloudLoad(); showHome();
+}
 </script>
 </body>
 </html>  
