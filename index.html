@@ -413,6 +413,70 @@ setInterval(function(){
     }
   }catch(err){}
 },800);
+function showGate(){
+  el("app").innerHTML="<div class=pad style='padding-top:30px;text-align:center'>"
+  +"<div style='font-size:50px'>👑</div><h1 style='margin:5px 0'>MKUS</h1>"
+  +"<p style='color:#666'>Mfumo wa Kudhibiti Utoro Shuleni 1.0 PREMIUM<br><b>"+(DB.school.name||"Sinon Secondary School")+"</b></p>"
+  +"<div class=card style='padding:20px'>"
+  +"<button style='padding:16px;font-size:18px' onclick=showTeacherLogin()>1. LOGIN<br><small style='font-weight:400'>Kwa Mwalimu</small></button>"
+  +"<button style='padding:16px;font-size:18px;background:#043d22;margin-top:12px' onclick=showAdminLogin()>2. ADMIN<br><small style='font-weight:400'>Kwa Mmiliki</small></button>"
+  +"</div></div>"+foot();
+}
+function showTeacherLogin(){
+  el("app").innerHTML="<div class=pad><h2>LOGIN - Mwalimu</h2>"
+  +"<label>1. Jina la Mwalimu</label><input id=tjina placeholder='Jina lako - Mwalimu' value='"+(DB.c.jina||"")+"'>"
+  +"<label>2. Code ya Shule</label><input id=tcode placeholder='Code ya Shule - mfano SINON-2026' value='"+(DB.school.code||"")+"'>"
+  +"<button onclick=doTeacherLogin()>LOGIN</button>"
+  +"<button class=gray onclick=showGate()>Rudi</button></div>"+foot();
+}
+function doTeacherLogin(){
+  var code=el("tcode").value.trim().toUpperCase();
+  var jina=el("tjina").value.trim();
+  if(!jina){alert("Andika Jina la Mwalimu!");return}
+  if(!code){alert("Andika Code ya Shule!");return}
+  var found=DB.schools?DB.schools.find(function(s){return s.code===code}):null;
+  if(found && found.active===false){alert("Hii Code IMEZIMWA na Mmiliki!");return}
+  if(!found && DB.school.code && DB.school.code!==code){alert("Code ya Shule SI SAHIHI!");return}
+  if(found){ DB.school={name:found.name,mkoa:found.mkoa||"",code:found.code}; }
+  DB.c={jina:jina, darasa:DB.c.darasa||"Form 1", mkondo:DB.c.mkondo||"A"};
+  DB.session.teacher=true; save(); cloudLoad(); showHome();
+}
+function showAdminLogin(){
+  el("app").innerHTML="<div class=pad><h2>ADMIN</h2>"
+  +"<label>1. Admin Code</label><input id=ap type=password placeholder='Admin Code'>"
+  +"<button onclick=doAdminLogin()>INGIA</button>"
+  +"<button class=gray onclick=showGate()>Rudi</button></div>"+foot();
+}
+function doAdminLogin(){
+  if(hashPin(el("ap").value)===DB.ownerHash){showAdminPanel()}
+  else{alert("Admin Code si sahihi!")}
+}
+function showProvideHelp(){
+  var h=header()+nav("u")+"<div class=pad><h2>Provide Help</h2><p>Orodha ya shule, Code zao na PIN za Academic Masters:</p><table><tr><th>Shule</th><th>Code</th><th>PIN Academic</th><th>Hali</th></tr>";
+  DB.schools.forEach(function(s){
+    h+="<tr><td><b>"+s.name+"</b><br><small>"+(s.mkoa||"")+"</small></td><td><b>"+s.code+"</b></td><td><b>"+(s.academicPin||"-")+"</b></td><td>"+(s.active===false?"⛔ IMEZIMWA":"✅ INAFANYA")+"</td></tr>";
+  });
+  h+="</table><button class=gray onclick=showAdminPanel()>Rudi kwa Admin</button></div>"+foot();
+  el("app").innerHTML=h;
+}
+var _oldAdminPanel = showAdminPanel;
+showAdminPanel = function(){
+  _oldAdminPanel();
+  try{
+    var pad=document.querySelector(".pad"); if(!pad) return;
+    var d=document.createElement("div");
+    d.innerHTML="<button style='background:#1a73e8' onclick=showProvideHelp()>@ Provide Help - Orodha ya Shule, Code na PIN</button><button onclick=showAdminPanel() style='display:none'></button>";
+    pad.insertBefore(d, pad.children[1]);
+  }catch(e){}
+};
+function doLogout(){
+  if(!confirm("Toka? "+(DB.c.jina||"Mwalimu")))return;
+  DB.session={}; save(); showGate();
+}
+function logoutTeacher(){ doLogout(); }
+function logout(){ doLogout(); }
+function exitApp(){ doLogout(); }
+if(!DB.session.teacher){ showGate(); }
 </script>
 </body>
 </html>  
