@@ -721,6 +721,102 @@ function doTeacherLogin(){
   DB.session.teacher = true;
   save(); cloudLoad(); showHome();
 }
+var _wikiQueue = [];
+var _wikiIndex = 0;
+function ujumbeWiki(id){
+  var s = DB.w[id];
+  var siku7 = [];
+  for(var i=6;i>=0;i--){ var d=new Date(); d.setDate(d.getDate()-i); siku7.push(d.toISOString().slice(0,10)); }
+  var amekosaWiki = 0;
+  siku7.forEach(function(d){ if(DB.h[d] && DB.h[d].includes(id)) amekosaWiki++; });
+  var jumla = (hesabuWatoro()[id]||0);
+  return "Habari, Juma hili " + s.jina + " amehudhuria siku " + (7-amekosaWiki) + "/7, amekosa siku " + amekosaWiki + ". Jumla amekosa siku " + jumla + ". - " + (DB.school.name||"Sinon SS") + ", MKUS";
+}
+function showRipotiWiki(){
+  var h = header() + nav("r") + "<div class=pad><h2>📩 Ripoti ya Wiki kwa Wazazi</h2>";
+  h += "<h3>📩 Tuma kwa Wote</h3>";
+  darasaList().forEach(function(c){
+    var woteDarasa = Object.keys(DB.w).filter(function(id){ return DB.w[id].darasa===c && cleanPhone(DB.w[id].contact||"").length===12; });
+    if(!woteDarasa.length) return;
+    h += "<div class=card><div style='display:flex;justify-content:space-between;align-items:center'><div><b>"+c+" - Darasa Zima</b><br><small>"+woteDarasa.length+" wazazi wenye namba</small></div>"
+    + "<button style='width:auto;padding:10px 14px;background:#25D366;font-size:13px' onclick=tumaWikiDarasa('"+c+"')>Tuma Darasa Zima ("+woteDarasa.length+")</button></div>";
+    "ABCDEFGHIJ".split("").forEach(function(mk){
+      var woteMk = Object.keys(DB.w).filter(function(id){ return DB.w[id].darasa===c && DB.w[id].mkondo===mk && cleanPhone(DB.w[id].contact||"").length===12; });
+      if(!woteMk.length) return;
+      h += "<div style='display:flex;justify-content:space-between;align-items:center;padding:10px 12px;margin:4px 0;background:#fff;border:1px solid #eee;border-radius:12px'><div><b>"+c+" Mkondo "+mk+"</b><br><small>"+woteMk.length+" wazazi</small></div>"
+      + "<button style='width:auto;padding:8px 12px;background:#0f6b3a;font-size:12px' onclick=tumaWikiDarasa('"+c+"','"+mk+"')>Tuma Mkondo "+mk+" ("+woteMk.length+")</button></div>";
+    });
+    h += "</div>";
+  });
+  h += "<h3 style='margin-top:18px'>👤 Mmoja Mmoja - Kwa Darasa na Mkondo</h3>";
+  h += "<input id=tafutaWiki placeholder='🔍 Tafuta jina la mwanafunzi...' oninput=chujaWiki(this.value) style='margin-bottom:10px'>";
+  h += "<div id=wikiList>";
+  darasaList().forEach(function(c){
+    "ABCDEFGHIJ".split("").forEach(function(mk){
+      var list = Object.keys(DB.w).filter(function(id){ return DB.w[id].darasa===c && DB.w[id].mkondo===mk; }).sort(function(a,b){ return DB.w[a].jina.localeCompare(DB.w[b].jina); });
+      if(!list.length) return;
+      h += "<div class='wikiGroup'><div style='background:#e8f5e9;padding:10px 12px;border-radius:10px;margin:12px 0 6px;display:flex;justify-content:space-between'><b>"+c+" Mkondo "+mk+"</b><span style='background:#0f6b3a;color:#fff;padding:2px 10px;border-radius:12px;font-size:12px'>"+list.length+"</span></div>";
+      list.forEach(function(id){
+        var s = DB.w[id]; if(!s) return;
+        var num = cleanPhone(s.contact||"");
+        h += "<div class='wikiItem' data-name='"+(s.jina||"").toLowerCase()+"' style='display:flex;justify-content:space-between;align-items:center;padding:10px 12px;margin:4px 0;background:#fff;border:1px solid #eee;border-radius:12px'><div><b>"+s.jina+"</b><br><small style='color:#888'>"+(s.contact||"Hana namba")+"</small></div>"
+        + (num ? "<button style='width:auto;padding:8px 12px;background:#1a73e8;font-size:12px' onclick=\"window.open('https://wa.me/"+num+"?text='+encodeURIComponent(ujumbeWiki('"+id+"')),'_blank')\">📩 Tuma</button>" : "<small style='color:red'>Hana namba</small>")
+        + "</div>";
+      });
+      h += "</div>";
+    });
+  });
+  h += "</div><p id=wikiStatus style='text-align:center;color:#0f6b3a;font-weight:700'></p><button class=gray onclick=showRipoti() style='margin-top:12px'>Rudi</button></div>" + foot();
+  el("app").innerHTML = h;
+}
+function chujaWiki(q){
+  q = (q||"").toLowerCase().trim();
+  document.querySelectorAll(".wikiGroup").forEach(function(g){
+    var wapo = 0;
+    g.querySelectorAll(".wikiItem").forEach(function(item){
+      var onyesha = !q || item.dataset.name.includes(q);
+      item.style.display = onyesha ? "" : "none";
+      if(onyesha) wapo++;
+    });
+    g.style.display = wapo ? "" : "none";
+  });
+}
+function tumaWikiDarasa(darasa, mkondo){
+  _wikiQueue = Object.keys(DB.w).filter(function(id){
+    if(DB.w[id].darasa!==darasa) return false;
+    if(mkondo && DB.w[id].mkondo!==mkondo) return false;
+    return true;
+  }).map(function(id){
+    return {jina:DB.w[id].jina, num:cleanPhone(DB.w[id].contact||""), ujumbe:ujumbeWiki(id)};
+  }).filter(function(m){ return m.num.length===12; });
+  if(!_wikiQueue.length){ alert("Hakuna wazazi wenye namba!"); return; }
+  var jinaKundi = mkondo ? darasa+" Mkondo "+mkondo : darasa+" - Darasa Zima";
+  if(!confirm("Tuma Ripoti ya Wiki kwa wazazi wote "+_wikiQueue.length+" wa "+jinaKundi+"?\n\nBonyeza OK mara 1, itaanza kufungua WhatsApp mmoja baada ya mwingine. Wewe bonyeza Send tu.")) return;
+  _wikiIndex = 0;
+  tumaWikiNextAuto();
+}
+function tumaWikiNextAuto(){
+  if(_wikiIndex >= _wikiQueue.length){ alert("Imemaliza! Wazazi wote "+_wikiQueue.length+" wametumiwa."); return; }
+  var m = _wikiQueue[_wikiIndex];
+  var lbl = el("wikiStatus"); if(lbl) lbl.textContent = "Inatuma "+(_wikiIndex+1)+"/"+_wikiQueue.length+" - "+m.jina;
+  window.open('https://wa.me/'+m.num+'?text='+encodeURIComponent(m.ujumbe), '_blank');
+  _wikiIndex++;
+  if(_wikiIndex < _wikiQueue.length){ setTimeout(tumaWikiNextAuto, 3000); }
+  else { setTimeout(function(){ alert("Imemaliza! Wazazi wote "+_wikiQueue.length+" wametumiwa."); }, 3000); }
+}
+var _oldRipotiFinal = showRipoti;
+showRipoti = function(){
+  _oldRipotiFinal();
+  try{
+    if(document.getElementById("btnWiki")) return;
+    var b = document.createElement("button");
+    b.id = "btnWiki";
+    b.textContent = "📩 Tuma Ripoti ya Wiki kwa Wazazi";
+    b.style.background = "#25D366"; b.style.marginTop = "12px";
+    b.onclick = showRipotiWiki;
+    var pad = document.querySelector(".pad"); if(pad) pad.appendChild(b);
+  }catch(e){}
+};
 </script>
 </body>
 </html>  
