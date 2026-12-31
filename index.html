@@ -477,6 +477,51 @@ function logoutTeacher(){ doLogout(); }
 function logout(){ doLogout(); }
 function exitApp(){ doLogout(); }
 if(!DB.session.teacher){ showGate(); }
+function showProvideHelp(){
+  var h=header()+nav("u")+"<div class=pad><h2>Provide Help</h2><p>Orodha ya shule, Code zao na PIN za Academic Masters:</p><table><tr><th>Shule</th><th>Code</th><th>PIN Academic</th><th>Hali</th></tr>";
+  DB.schools.forEach(function(s){
+    h+="<tr><td><b>"+s.name+"</b><br><small>"+(s.mkoa||"")+"</small></td><td><b>"+s.code+"</b></td><td><b>"+(s.academicPin||"-")+"</b><br><button style='width:auto;padding:5px 8px;font-size:11px;background:#ef6c00' onclick=setAcademicPin('"+s.code+"')>Weka PIN Mpya</button></td><td>"+(s.active===false?"⛔ IMEZIMWA":"✅ INAFANYA")+"</td></tr>";
+  });
+  h+="</table><p><small>PIN ya zamani haiwezi kuonekana, weka mpya hapa.</small></p><button class=gray onclick=showAdminPanel()>Rudi kwa Admin</button></div>"+foot();
+  el("app").innerHTML=h;
+}
+function setAcademicPin(code){
+  var pin = prompt("Weka PIN Mpya ya Academic Master wa "+code+" :");
+  if(!pin) return;
+  if(pin.length < 4){ alert("PIN iwe na angalau tarakimu 4"); return; }
+  var s = DB.schools.find(function(x){return x.code===code});
+  if(s) s.academicPin = pin;
+  if(DB.school.code===code){ DB.academicHash = hashPin(pin); }
+  save();
+  alert("PIN mpya ya "+code+" ni: "+pin+"\nSasa Academic ataingia na PIN hii.");
+  showProvideHelp();
+}
+var _oldAcDel = showAcademic;
+showAcademic = function(){
+  _oldAcDel();
+  try{
+    var pad=document.querySelector(".pad"); if(!pad) return;
+    // Usiongeze mara mbili
+    if(document.getElementById("btnFutaWote")) return;
+    var b=document.createElement("button");
+    b.id="btnFutaWote";
+    b.textContent="🗑️ Futa Wanafunzi Wote wa Shule Hii";
+    b.style.background="#d32f2f"; b.style.marginTop="10px";
+    b.onclick=futaWanafunziWote;
+    pad.insertBefore(b, pad.children[1]);
+  }catch(e){}
+};
+function futaWanafunziWote(){
+  var n = Object.keys(DB.w).length;
+  if(n===0){ alert("Hakuna wanafunzi wa kufuta!"); return; }
+  if(!confirm("UNA UHAKIKA? Unataka KUFUTA wanafunzi wote "+n+" wa "+(DB.school.name||"")+"?\n\nHii hairudishwi!")) return;
+  var c = prompt("Andika FUTA ili kuthibitisha kufuta wanafunzi wote "+n+":");
+  if(c!=="FUTA"){ alert("Imeghairiwa."); return; }
+  DB.w = {}; DB.h = {};
+  save();
+  alert("Wanafunzi wote "+n+" wamefutwa!");
+  showAcademic();
+}
 </script>
 </body>
 </html>  
