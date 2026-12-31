@@ -662,6 +662,33 @@ function showTeacherLogin(){
   +"<div style='margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.25);font-size:10.5px;color:rgba(255,255,255,0.8);line-height:1.5'>🎓<br>MKUS • Mfumo wa Kudhibiti Utoro Shuleni<br>© 2027</div>"
   +"</div></div>";
 }
+function doTeacherLogin(){
+  try{
+    var n = document.getElementById("tname").value.trim();
+    var c = document.getElementById("tcode").value.trim();
+    alert("Umebonyeza INGIA!\nJina: " + n + "\nCode: " + c);
+
+    if(!n || !c){ alert("Weka Jina na Code kwanza"); return; }
+
+    // Hifadhi mwalimu aliyeingia
+    localStorage.setItem("mkus_current_teacher", JSON.stringify({name:n, code:c}));
+    localStorage.setItem("mkus_teacher_name", n);
+
+    // Nenda Dashboard - jaribu majina yote yanayowezekana
+    if(typeof showTeacherDashboard === "function"){ showTeacherDashboard(); return; }
+    if(typeof showDashboard === "function"){ showDashboard(); return; }
+    if(typeof showTeacherHome === "function"){ showTeacherHome(); return; }
+
+    // Kama hakuna dashboard yoyote, tengeneza ya muda ili tuone kama login inafanya kazi
+    document.getElementById("app").innerHTML = "<div style='padding:30px;text-align:center;font-family:sans-serif'>"
+    + "<h1 style='color:#0a3d2a'>Karibu " + n + " 🎉</h1>"
+    + "<p>Umeingia! Code: " + c + "</p>"
+    + "<p style='color:#777'>Login inafanya kazi sasa. Dashboard ya zamani haipo, tuma picha ya code ya dashboard ili niunganishe.</p>"
+    + "<button onclick='showGate()' style='padding:14px 24px;background:#0a3d2a;color:#fff;border:none;border-radius:12px'>Rudi</button></div>";
+  }catch(e){
+    alert("KOSA: " + e.message);
+  }
+}
 </script>
 </body>
 </html>  
