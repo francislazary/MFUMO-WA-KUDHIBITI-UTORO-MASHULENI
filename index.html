@@ -522,6 +522,56 @@ function futaWanafunziWote(){
   alert("Wanafunzi wote "+n+" wamefutwa!");
   showAcademic();
 }
+function showTeacherLogin(){
+  el("app").innerHTML="<div class=pad><h2>LOGIN - Mwalimu</h2>"
+  +"<label>1. Jina la Mwalimu</label><input id=tjina placeholder='Jina lako - Mwalimu' value=''>"
+  +"<label>2. Code ya Shule</label><input id=tcode placeholder='Code ya Shule - mfano SINON-2026' value=''>"
+  +"<button onclick=doTeacherLogin()>LOGIN</button>"
+  +"<button class=gray onclick=showGate()>Rudi</button></div>"+foot();
+}
+function doLogout(){
+  if(!confirm("Toka? "+(DB.c.jina||"Mwalimu")))return;
+  DB.session={};
+  DB.c={};
+  save();
+  showGate();
+}
+function logoutTeacher(){ doLogout(); }
+function logout(){ doLogout(); }
+function exitApp(){ doLogout(); }
+function showProvideHelp(){
+  var h=header()+nav("u")+"<div class=pad><h2>Provide Help</h2><p>Orodha ya shule, Code zao na PIN za Academic Masters:</p><table><tr><th>Shule</th><th>Code</th><th>PIN Academic</th><th>Hali</th></tr>";
+  DB.schools.forEach(function(s){
+    h+="<tr><td><b>"+s.name+"</b><br><small>"+(s.mkoa||"")+"</small></td><td><b>"+s.code+"</b></td><td><b id='pinShow_"+s.code+"'>"+(s.academicPin||"-")+"</b></td><td>"+(s.active===false?"⛔ IMEZIMWA":"✅ INAFANYA")+"</td></tr>";
+  });
+  h+="</table>"
+  +"<div class=card><h3>Weka PIN Mpya ya Academic</h3>"
+  +"<label>Code ya Shule</label><input id=pinCode value='"+(DB.school.code||"SINON 2027")+"'>"
+  +"<label>PIN Mpya</label><input id=pinMpya type='number' placeholder='Mfano 2027'>"
+  +"<button style='background:#ef6c00' onclick=savePinMpya()>HIFADHI PIN MPYA</button>"
+  +"<p id=pinMsg style='color:green;font-weight:800'></p></div>"
+  +"<button class=gray onclick=showAdminPanel()>Rudi kwa Admin</button></div>"+foot();
+  el("app").innerHTML=h;
+}
+function savePinMpya(){
+  var code = el("pinCode").value.trim().toUpperCase();
+  var pin = el("pinMpya").value.trim();
+  if(!code){ alert("Andika Code ya Shule!"); return; }
+  if(!pin || pin.length < 4){ alert("PIN iwe na angalau tarakimu 4!"); return; }
+  var s = DB.schools.find(function(x){return x.code===code});
+  if(!s){ alert("Code "+code+" haijapatikana!"); return; }
+  s.academicPin = pin;
+  if(DB.school.code===code){ DB.academicHash = hashPin(pin); }
+  save();
+  el("pinMsg").innerHTML = "✅ PIN mpya ya "+code+" ni: "+pin+" - IMESHAHIFADHIWA!";
+  var lbl = document.getElementById("pinShow_"+code);
+  if(lbl) lbl.textContent = pin;
+  alert("PIN mpya ya "+code+" ni: "+pin);
+}
+function setAcademicPin(code){
+  showProvideHelp();
+  try{ el("pinCode").value = code; el("pinMpya").focus(); }catch(e){}
+}
 </script>
 </body>
 </html>  
