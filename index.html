@@ -817,6 +817,63 @@ showRipoti = function(){
     var pad = document.querySelector(".pad"); if(pad) pad.appendChild(b);
   }catch(e){}
 };
+function showIngizaNambaWazazi(){
+  var h = header() + nav("w") + "<div class=pad><h2>📋 Ingiza Namba za Wazazi kwa Kupaste</h2>"
+    + "<p style='color:#666;font-size:13px'>Paste orodha hivi, mstari 1 = mwanafunzi 1:<br><b>Neema John 0754123456</b><br><b>Baraka Peter, 0754987654</b></p>"
+    + "<textarea id=pasteNamba rows=10 placeholder='Paste hapa...&#10;Neema John 0754123456&#10;Baraka Peter 0754987654' style='width:100%;padding:12px;border-radius:12px;border:1px solid #ddd'></textarea>"
+    + "<button onclick=hakikiNambaWazazi() style='margin-top:10px;background:#1a73e8'>🔍 Hakiki Kwanza</button>"
+    + "<div id=matokeoNamba style='margin-top:12px'></div>"
+    + "<button class=gray onclick=showWanafunzi() style='margin-top:12px'>Rudi</button></div>" + foot();
+  el("app").innerHTML = h;
+}
+function hakikiNambaWazazi(){
+  var lines = el("pasteNamba").value.split("\n").filter(function(l){ return l.trim(); });
+  var matokeo = [];
+  lines.forEach(function(line){
+    var m = line.match(/(\+?255|0)?[\s\-]?(\d{9})/);
+    var namba = m ? cleanPhone(m[0]) : "";
+    var jinaPaste = line.replace(/[\d\+\-\,\;\(\)]/g,"").replace(/\s+/g," ").trim().toLowerCase();
+    var found = null;
+    Object.keys(DB.w).forEach(function(id){
+      var j = (DB.w[id].jina||"").toLowerCase();
+      var parts = jinaPaste.split(" ").filter(function(p){ return p.length>2; });
+      if(parts.length && parts.every(function(p){ return j.includes(p); })) found = id;
+    });
+    matokeo.push({line:line, jinaPaste:jinaPaste, namba:namba, found:found});
+  });
+  window._matokeoNamba = matokeo;
+  var h = "<h3>Matokeo: "+matokeo.filter(function(x){return x.found && x.namba;}).length+"/"+matokeo.length+" wamepatikana</h3>";
+  matokeo.forEach(function(x){
+    var s = x.found ? DB.w[x.found] : null;
+    h += "<div style='padding:10px;background:#fff;border:1px solid #eee;border-radius:10px;margin:4px 0;font-size:13px'>"
+        + (x.found ? "✅ <b>"+s.jina+"</b> ("+s.darasa+" "+s.mkondo+") → "+x.namba : "❌ <b>"+x.line+"</b> <span style='color:red'> - Hajapatikana / Hana namba sahihi</span>")
+        + "</div>";
+  });
+  h += "<button onclick=hifadhiNambaWazazi() style='background:#0f6b3a;margin-top:10px'>💾 Hifadhi Zilizopatikana ("+matokeo.filter(function(x){return x.found && x.namba;}).length+")</button>";
+  el("matokeoNamba").innerHTML = h;
+}
+function hifadhiNambaWazazi(){
+  var ok = 0;
+  (window._matokeoNamba||[]).forEach(function(x){
+    if(x.found && x.namba){ DB.w[x.found].contact = x.namba; ok++; }
+  });
+  saveDB();
+  alert("Imemaliza! Namba "+ok+" zimehifadhiwa.");
+  showIngizaNambaWazazi();
+}
+var _oldWanafunzi = showWanafunzi;
+showWanafunzi = function(){
+  _oldWanafunzi();
+  try{
+    if(document.getElementById("btnPasteNamba")) return;
+    var b = document.createElement("button");
+    b.id = "btnPasteNamba";
+    b.textContent = "📋 Ingiza Namba za Wazazi kwa Kupaste";
+    b.style.background = "#1a73e8"; b.style.marginTop = "10px";
+    b.onclick = showIngizaNambaWazazi;
+    var pad = document.querySelector(".pad"); if(pad) pad.insertBefore(b, pad.firstChild);
+  }catch(e){}
+};
 </script>
 </body>
 </html>  
