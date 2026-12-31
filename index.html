@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="sw">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f6b3a">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mfumo wa Kudhibiti Utoro Shuleni 1.0 PREMIUM</title>
@@ -357,7 +359,7 @@ try{
 var _origShowTeacherLogin = showTeacherLogin;
 showTeacherLogin = function(){ _origShowTeacherLogin(); setTimeout(function(){ if(el("tcode")) el("tcode").value=""; if(el("tname")) el("tname").value=""; },50); };
 showAdminLogin = function(){
-  el("app").innerHTML = header() + "<div class=pad><div style='text-align:center;margin:20px 0 10px'><div style='width:80px;height:80px;border-radius:50%;background:#0f6b3a;display:flex;align-items:center;justify-content:center;font-size:40px;margin:auto'>🛡️</div><h2 style='margin:12px 0 4px;font-size:26px'>ADMIN</h2><p style='color:#666;margin:0'>Mfumo wa Kudhibiti - Uongozi wa Shule</p><p style='color:#888;font-size:13px;margin:6px 0'>Ingiza Admin Code ili kuendelea</p></div><div class='card' style='padding:20px'><label style='font-weight:700'>1. Admin Code</label><input id=acode type=password placeholder='••••••••' style='font-size:18px;text-align:center'><button class=green style='font-size:17px;padding:14px;margin-top:12px' onclick=doAdminLogin()>INGIA</button><button class=gray onclick=showGate()>Rudi</button></div><p style='text-align:center;color:#888;font-size:12px;margin-top:14px'>🔒 Eneo hili ni la Mkuu wa Shule / Academic Master tu</p></div>" + foot();
+  el("app").innerHTML = header() + "<div class=pad><div style='text-align:center;margin:20px 0 10px'><div style='width:80px;height:80px;border-radius:50%;background:#0f6b3a;display:flex;align-items:center;justify-content:center;font-size:40px;margin:auto'>🛡️</div><h2 style='margin:12px 0 4px;font-size:26px'>ADMIN</h2><p style='color:#666;margin:0'>Mfumo wa Kudhibiti - Utoro Shuleni</p><p style='color:#888;font-size:13px;margin:6px 0'>Ingiza Admin Code ili kuendelea</p></div><div class='card' style='padding:20px'><label style='font-weight:700'>1. Admin Code</label><input id=acode type=password placeholder='••••••••' style='font-size:18px;text-align:center'><button class=green style='font-size:17px;padding:14px;margin-top:12px' onclick=doAdminLogin()>INGIA</button><button class=gray onclick=showGate()>Rudi</button></div><p style='text-align:center;color:#888;font-size:12px;margin-top:14px'>🔒 Eneo hili ni la Mkuu wa Shule / Academic Master tu</p></div>" + foot();
 };
 </script>
 </body>
