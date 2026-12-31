@@ -586,7 +586,22 @@ function showGate(){
   +"<button onclick=showTeacherLogin()>👩‍🏫 LOGIN - Mwalimu</button>"
   +"<button class=gray onclick=showAcademicLogin()>🎓 LOGIN - Academic Master</button>"
   +"<button class=gray onclick=showAdminLogin()>🔐 ADMIN</button>"
-  +"<p><small>MKUS • © 2026</small></p></div>"+foot();
+  +"<p><small>MKUS • © 2027</small></p></div>"+foot();
+}
+function header(){
+  var shule = (DB.c && DB.c.jina) ? (DB.school.name||"") : "";
+  return "<div class=top><div class=wrap><b>📚 MKUS</b> <span style='font-weight:400;font-size:13px'>"+(shule ? "• "+shule : "• Mfumo wa Kudhibiti Utoro Shuleni")+"</span></div></div>";
+}
+function foot(){
+  return "<div class=foot>MKUS • Mfumo wa Kudhibiti Utoro Shuleni • © 2027</div></div>";
+}
+function showGate(){
+  el("app").innerHTML="<div class=pad style='text-align:center;padding-top:30px'>"
+  +"<div style='font-size:50px'>📚</div><h1>MKUS</h1>"
+  +"<p style='color:#555'>Mfumo wa Kudhibiti Utoro Shuleni<br><b>Karibu!</b> Chagua kuingia:</p>"
+  +"<button onclick=showTeacherLogin()>👩‍🏫 LOGIN - </button>"
+  +"<button class=gray onclick=showAdminLogin()>🔐 ADMIN</button>"
+  +"</div>"+foot();
 }
 </script>
 </body>
