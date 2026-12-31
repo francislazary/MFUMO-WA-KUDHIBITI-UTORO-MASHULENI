@@ -572,6 +572,22 @@ function setAcademicPin(code){
   showProvideHelp();
   try{ el("pinCode").value = code; el("pinMpya").focus(); }catch(e){}
 }
+function header(){
+  var shule = (DB.c && DB.c.jina) ? (DB.school.name||"") : "";
+  return "<div class=top><div class=wrap><b>📚 MKUS</b> <span style='font-weight:400;font-size:13px'>"+(shule ? "• "+shule : "• Mfumo wa Matokeo ya Shule")+"</span></div></div>";
+}
+function foot(){
+  return "<div class=foot>MKUS • Mfumo wa Kuhifadhi Matokeo ya Shule • © 2026</div></div>";
+}
+function showGate(){
+  el("app").innerHTML="<div class=pad style='text-align:center;padding-top:30px'>"
+  +"<div style='font-size:50px'>📚</div><h1>MKUS</h1>"
+  +"<p style='color:#555'>Mfumo wa Kuhifadhi Matokeo ya Shule<br><b>Karibu!</b> Chagua kuingia:</p>"
+  +"<button onclick=showTeacherLogin()>👩‍🏫 LOGIN - Mwalimu</button>"
+  +"<button class=gray onclick=showAcademicLogin()>🎓 LOGIN - Academic Master</button>"
+  +"<button class=gray onclick=showAdminLogin()>🔐 ADMIN</button>"
+  +"<p><small>MKUS • © 2026</small></p></div>"+foot();
+}
 </script>
 </body>
 </html>  
