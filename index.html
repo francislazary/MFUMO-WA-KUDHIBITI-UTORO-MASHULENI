@@ -354,6 +354,8 @@ function sendClassMsg(darasa){var ujumbe=prompt("Andika taarifa kwa wazazi wa "+
 try{
   if(!DB.school.name){showSetup()} else if(!DB.session.teacher){showGate()} else {showHome(); cloudLoad();}
 }catch(e){ document.getElementById("app").innerHTML="<div style='padding:20px;color:red'>Kosa la kuanza: "+e.message+"</div>"; }
+var _origShowTeacherLogin = showTeacherLogin;
+showTeacherLogin = function(){ _origShowTeacherLogin(); setTimeout(function(){ if(el("tcode")) el("tcode").value=""; if(el("tname")) el("tname").value=""; },50); };
 </script>
 </body>
 </html>
