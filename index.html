@@ -285,3 +285,75 @@ function hifadhiNambaWazazi(){
 function showAtt(date){if(date)curDate=date; var leo=curDate; var list=wanafunziWaDarasa(); var h=header()+nav("a")+"<div class=pad><h2>Attendance - "+DB.c.darasa+" "+DB.c.mkondo+"</h2><label>Tarehe:</label><input type=date value='"+leo+"' onchange=showAtt(this.value)>"; if(DB.h[leo])h+="<p style='background:#fff3e0;padding:10px;border-radius:8px'>Imeshajazwa: "+DB.h[leo].length+" watoro</p>"; list.forEach(function(id){var m=DB.w[id]; var chk=DB.h[leo]?(!DB.h[leo].includes(id)?"checked":""):"checked"; h+="<label class='chk'><input type=checkbox class=ck value='"+id+"' "+chk+"> "+m.jina+" - "+m.sex+" | "+(m.contact||"")+"</label>"}); h+="<button class=green onclick=saveAtt()>Hifadhi Attendance "+leo+"</button><button class=orange onclick=smsWote()>SMS kwa Wazazi wa WATORO TU</button></div>"+foot(); el("app").innerHTML=h}
 function saveAtt(){var leo=curDate; var waliopo=Array.from(document.querySelectorAll(".ck:checked")).map(function(e){return e.value}); var list=wanafunziWaDarasa(); var waliokosa=list.filter(function(id){return !waliopo.includes(id)}); DB.h[leo]=waliokosa; save(); alert("Attendance imehifadhiwa! Watoro: "+waliokosa.length); showAtt(leo)}
 function smsWote(){var leo=curDate; var watoro=DB.h[leo]||[]; if(!watoro.length){alert("Hakuna watoro leo!"); return} if(!confirm("Tuma SMS kwa wazazi wa watoro "+watoro.length+"?")) return; var i=0; function next(){ if(i>=watoro.length){alert("Wazazi wa watoro wote wametumiwa!"); return} var s=DB.w[watoro[i]]; var num=(s.contact||"").replace(/[^0-9]/g,""); if(!num){ i++; next(); return } var msg=encodeURIComponent("Habari, Mwanafunzi wako "+s.jina+" hakufika shuleni leo "+leo+" - "+DB.school.name+". - MKUS"); if(confirm("Tuma kwa mzazi wa "+s.jina+" ("+num+")? "+(i+1)+"/"+watoro.length)){ window.location.href="sms:"+num+"?body="+msg } i++; setTimeout(next, 800); } next(); }
+function showWatoro(){var tMap=hesabuWatoro(); var h=header()+nav("wt")+"<div class=pad><h2>Watoro - Wote</h2>"; var ids=Object.keys(tMap).sort(function(a,b){return tMap[b]-tMap[a]}); if(!ids.length)h+="<p>Hakuna watoro bado.</p>"; ids.forEach(function(id){var s=DB.w[id]; if(!s) return; h+="<div class=card><b>"+s.jina+"</b> - "+s.darasa+" "+s.mkondo+"<br>Siku alizokosa: <b>"+tMap[id]+"</b> | "+onyo(tMap[id])+"</div>"}); el("app").innerHTML=h+"</div>"+foot()}
+function showRipoti(){
+  var tMap=hesabuWatoro(); var total=Object.keys(DB.w).length; var leo=curDate; var watoroLeo=DB.h[leo]?DB.h[leo].length:0;
+  var h=header()+nav("r")+"<div class=pad><h2>Ripoti ya Mwezi</h2><p>Wanafunzi wote: <b>"+total+"</b></p><p>Watoro leo: <b>"+watoroLeo+"</b></p><p>Jumla ya siku za utoro (zote): <b>"+Object.values(tMap).reduce(function(a,b){return a+b},0)+"</b></p><button style='background:#25D366;margin-top:12px' onclick=showRipotiWiki()>📩 Tuma Ripoti ya Wiki kwa Wazazi</button></div>"+foot();
+  el("app").innerHTML=h;
+}
+function ujumbeWiki(id){
+  var s=DB.w[id]; var siku7=[]; for(var i=6;i>=0;i--){ var d=new Date(); d.setDate(d.getDate()-i); siku7.push(d.toISOString().slice(0,10)); }
+  var amekosaWiki=0; siku7.forEach(function(d){ if(DB.h[d] && DB.h[d].includes(id)) amekosaWiki++; });
+  var jumla=(hesabuWatoro()[id]||0);
+  return "Habari, Juma hili "+s.jina+" amehudhuria siku "+(7-amekosaWiki)+"/7, amekosa siku "+amekosaWiki+". Jumla amekosa siku "+jumla+". - "+(DB.school.name||"Sinon SS")+", MKUS";
+}
+function showRipotiWiki(){
+  var h=header()+nav("r")+"<div class=pad><h2>📩 Ripoti ya Wiki kwa Wazazi</h2><h3>📩 Tuma kwa Wote</h3>";
+  darasaList().forEach(function(c){
+    var woteDarasa=Object.keys(DB.w).filter(function(id){return DB.w[id].darasa===c && cleanPhone(DB.w[id].contact||"").length===12;});
+    if(!woteDarasa.length) return;
+    h+="<div class=card><div style='display:flex;justify-content:space-between;align-items:center'><div><b>"+c+" - Darasa Zima</b><br><small>"+woteDarasa.length+" wazazi wenye namba</small></div><button style='width:auto;padding:10px 14px;background:#25D366;font-size:13px' onclick=tumaWikiDarasa('"+c+"')>Tuma Darasa Zima ("+woteDarasa.length+")</button></div>";
+    "ABCDEFGHIJ".split("").forEach(function(mk){
+      var woteMk=Object.keys(DB.w).filter(function(id){return DB.w[id].darasa===c && DB.w[id].mkondo===mk && cleanPhone(DB.w[id].contact||"").length===12;});
+      if(!woteMk.length) return;
+      h+="<div style='display:flex;justify-content:space-between;align-items:center;padding:10px 12px;margin:4px 0;background:#fff;border:1px solid #eee;border-radius:12px'><div><b>"+c+" Mkondo "+mk+"</b><br><small>"+woteMk.length+" wazazi</small></div><button style='width:auto;padding:8px 12px;background:#0f6b3a;font-size:12px' onclick=tumaWikiDarasa('"+c+"','"+mk+"')>Tuma Mkondo "+mk+" ("+woteMk.length+")</button></div>";
+    });
+    h+="</div>";
+  });
+  h+="<h3 style='margin-top:18px'>👤 Mmoja Mmoja</h3><input id=tafutaWiki placeholder='🔍 Tafuta jina...' oninput=chujaWiki(this.value) style='margin-bottom:10px'><div id=wikiList>";
+  darasaList().forEach(function(c){
+    "ABCDEFGHIJ".split("").forEach(function(mk){
+      var list=Object.keys(DB.w).filter(function(id){return DB.w[id].darasa===c && DB.w[id].mkondo===mk;}).sort(function(a,b){return DB.w[a].jina.localeCompare(DB.w[b].jina);});
+      if(!list.length) return;
+      h+="<div class='wikiGroup'><div style='background:#e8f5e9;padding:10px 12px;border-radius:10px;margin:12px 0 6px;display:flex;justify-content:space-between'><b>"+c+" Mkondo "+mk+"</b><span style='background:#0f6b3a;color:#fff;padding:2px 10px;border-radius:12px;font-size:12px'>"+list.length+"</span></div>";
+      list.forEach(function(id){ var s=DB.w[id]; if(!s) return; var num=cleanPhone(s.contact||""); h+="<div class='wikiItem' data-name='"+(s.jina||"").toLowerCase()+"' style='display:flex;justify-content:space-between;align-items:center;padding:10px 12px;margin:4px 0;background:#fff;border:1px solid #eee;border-radius:12px'><div><b>"+s.jina+"</b><br><small style='color:#888'>"+(s.contact||"Hana namba")+"</small></div>"+(num?"<button style='width:auto;padding:8px 12px;background:#1a73e8;font-size:12px' onclick=tumaWikiMmoja('"+id+"')>📩 Tuma</button>":"<small style='color:red'>Hana namba</small>")+"</div>"; });
+      h+="</div>";
+    });
+  });
+  h+="</div><p id=wikiStatus style='text-align:center;color:#0f6b3a;font-weight:700'></p><button class=gray onclick=showRipoti() style='margin-top:12px'>Rudi</button></div>"+foot();
+  el("app").innerHTML=h;
+}
+function tumaWikiMmoja(id){ var s=DB.w[id]; var num=cleanPhone(s.contact||""); if(!num) return; window.open('https://wa.me/'+num+'?text='+encodeURIComponent(ujumbeWiki(id)),'_blank'); }
+function chujaWiki(q){ q=(q||"").toLowerCase().trim(); document.querySelectorAll(".wikiGroup").forEach(function(g){ var wapo=0; g.querySelectorAll(".wikiItem").forEach(function(item){ var onyesha=!q||item.dataset.name.includes(q); item.style.display=onyesha?"":"none"; if(onyesha) wapo++; }); g.style.display=wapo?"":"none"; }); }
+function tumaWikiDarasa(darasa,mkondo){
+  _wikiQueue=Object.keys(DB.w).filter(function(id){ if(DB.w[id].darasa!==darasa) return false; if(mkondo && DB.w[id].mkondo!==mkondo) return false; return true; }).map(function(id){ return {jina:DB.w[id].jina,num:cleanPhone(DB.w[id].contact||""),ujumbe:ujumbeWiki(id)}; }).filter(function(m){return m.num.length===12;});
+  if(!_wikiQueue.length){alert("Hakuna wazazi wenye namba!"); return;}
+  var jinaKundi=mkondo?darasa+" Mkondo "+mkondo:darasa+" - Darasa Zima";
+  if(!confirm("Tuma Ripoti ya Wiki kwa wazazi wote "+_wikiQueue.length+" wa "+jinaKundi+"?")) return;
+  _wikiIndex=0; tumaWikiNextAuto();
+}
+function tumaWikiNextAuto(){
+  if(_wikiIndex>=_wikiQueue.length){alert("Imemaliza! Wazazi wote "+_wikiQueue.length+" wametumiwa."); return;}
+  var m=_wikiQueue[_wikiIndex]; var lbl=el("wikiStatus"); if(lbl) lbl.textContent="Inatuma "+(_wikiIndex+1)+"/"+_wikiQueue.length+" - "+m.jina;
+  window.open('https://wa.me/'+m.num+'?text='+encodeURIComponent(m.ujumbe),'_blank');
+  _wikiIndex++;
+  if(_wikiIndex<_wikiQueue.length){ setTimeout(tumaWikiNextAuto,3000); } else { setTimeout(function(){alert("Imemaliza! Wazazi wote "+_wikiQueue.length+" wametumiwa.");},3000); }
+}
+function showUongozi(){
+  var total=Object.keys(DB.w).length; var tMap=hesabuWatoro(); var sugu=Object.keys(tMap).filter(function(id){return tMap[id]>=5}).length;
+  var h=header()+nav("u")+"<div class=pad><h2>🛡️ Ripoti ya Uongozi</h2>";
+  h+="<div class=card><p>Wanafunzi wote: <b>"+total+"</b></p><p>Watoro sugu (siku 5+): <b>"+sugu+"</b></p><p>Jumla ya siku za utoro: <b>"+Object.values(tMap).reduce(function(a,b){return a+b},0)+"</b></p><button class=green onclick=showContactParents()>📩 Contact Parents - Tuma Taarifa kwa Wazazi</button></div>";
+  h+="<div class=card><h3>Watoro Sugu</h3>";
+  var ids=Object.keys(tMap).filter(function(id){return tMap[id]>=3}).sort(function(a,b){return tMap[b]-tMap[a]});
+  if(!ids.length) h+="<p>Hakuna watoro sugu.</p>";
+  ids.forEach(function(id){var s=DB.w[id]; if(!s) return; h+="<p><b>"+s.jina+"</b> - "+s.darasa+" "+s.mkondo+" - Siku "+tMap[id]+" - "+onyo(tMap[id])+"</p>"});
+  el("app").innerHTML=h+"</div>"+foot();
+}
+function showContactParents(){var h=header()+nav("u")+"<div class=pad><div class=card><h2>📩 Contact Parents</h2><p>Chagua darasa, andika taarifa - itatumwa kwa namba zilizopo.</p><table><tr><th>Darasa</th><th>Wazazi</th><th>Tuma</th></tr>"; darasaList().forEach(function(c){var n=Object.keys(DB.w).filter(function(id){return DB.w[id].darasa===c}).length; h+="<tr><td><b>"+c+"</b></td><td>"+n+"</td><td><button class=green style='width:auto;padding:8px 12px' onclick=sendClassMsg('"+c+"')>📩 Tuma</button></td></tr>"}); h+="</table><button class=gray onclick=showUongozi()>Rudi</button></div></div>"+foot(); el("app").innerHTML=h}
+function sendClassMsg(darasa){var ujumbe=prompt("Andika taarifa kwa wazazi wa "+darasa+":"); if(!ujumbe)return; var nums=[...new Set(Object.keys(DB.w).filter(function(id){return DB.w[id].darasa===darasa}).map(function(id){return cleanPhone(DB.w[id].contact)}).filter(function(n){return n.length===12}))]; if(!nums.length)return alert("Hakuna namba halali za wazazi kwenye "+darasa); alert(darasa+" - Wazazi: "+nums.length); window.open("https://wa.me/"+nums[0]+"?text="+encodeURIComponent(ujumbe+" - "+DB.school.name),"_blank")}
+try{
+  if(!DB.school.name){showSetup()} else if(!DB.session.teacher){showGate()} else {showHome(); cloudLoad();}
+}catch(e){ document.getElementById("app").innerHTML="<div style='padding:20px;color:red'>Kosa la kuanza: "+e.message+"</div>"; }
+</script>
+</body>
+</html>
