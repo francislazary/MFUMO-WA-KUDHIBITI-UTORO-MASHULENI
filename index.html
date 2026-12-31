@@ -361,6 +361,72 @@ showTeacherLogin = function(){ _origShowTeacherLogin(); setTimeout(function(){ i
 showAdminLogin = function(){
   el("app").innerHTML = header() + "<div class=pad><div style='text-align:center;margin:20px 0 10px'><div style='width:80px;height:80px;border-radius:50%;background:#0f6b3a;display:flex;align-items:center;justify-content:center;font-size:40px;margin:auto'>🛡️</div><h2 style='margin:12px 0 4px;font-size:26px'>ADMIN</h2><p style='color:#666;margin:0'>Mfumo wa Kudhibiti - Utoro Shuleni</p><p style='color:#888;font-size:13px;margin:6px 0'>Ingiza Admin Code ili kuendelea</p></div><div class='card' style='padding:20px'><label style='font-weight:700'>1. Admin Code</label><input id=acode type=password placeholder='••••••••' style='font-size:18px;text-align:center'><button class=green style='font-size:17px;padding:14px;margin-top:12px' onclick=doAdminLogin()>INGIA</button><button class=gray onclick=showGate()>Rudi</button></div><p style='text-align:center;color:#888;font-size:12px;margin-top:14px'>🔒 Eneo hili ni la Developer tu</p></div>" + foot();
 };
+async function cloudFindSchoolByCode(code){
+  try{
+    let r = await fetch(SUPA_URL+"/rest/v1/wanafunzi?school_code=eq."+encodeURIComponent(code)+"&select=school_code&limit=1",{headers:SUPA_H});
+    let d = await r.json();
+    if(Array.isArray(d) && d.length>0) return true;
+    let r2 = await fetch(SUPA_URL+"/rest/v1/attendance?school_code=eq."+encodeURIComponent(code)+"&select=school_code&limit=1",{headers:SUPA_H});
+    let d2 = await r2.json();
+    if(Array.isArray(d2) && d2.length>0) return true;
+    return false;
+  }catch(e){ return false; }
+}
+async function cloudLoadByCode(code){
+  try{
+    cloudStatus="⏳ Cloud inapakuwa...";
+    let r = await fetch(SUPA_URL+"/rest/v1/wanafunzi?school_code=eq."+encodeURIComponent(code)+"&select=*",{headers:SUPA_H});
+    let data = await r.json();
+    if(Array.isArray(data)){
+      data.forEach(function(row){
+        if(!DB.w[row.id]) DB.w[row.id]={jina:row.jina,darasa:row.darasa,mkondo:row.mkondo,sex:row.sex||"Ke",contact:row.contact||""};
+      });
+      let found = DB.schools.find(function(s){return s.code===code});
+      if(!found){
+        DB.schools.push({name:"Sinon Secondary School",mkoa:"Arusha",code:code,active:true});
+      }
+      DB.school={name:"Sinon Secondary School",mkoa:"Arusha",code:code};
+      localStorage.setItem("MKUS2",JSON.stringify(DB));
+      cloudStatus="✅ Cloud: Imepakuliwa";
+      return true;
+    }
+  }catch(e){ cloudStatus="⚠️ Cloud: Hakuna mtandao"; }
+  return false;
+}
+async function doTeacherLogin(){
+  var n = el("tname") ? el("tname").value.trim() : "";
+  var code = el("tcode") ? el("tcode").value.trim().toUpperCase() : "";
+  if(!n){ alert("Andika Jina la Mwalimu!"); return; }
+  if(!code){ alert("Andika Code ya Shule!"); return; }
+  var found = DB.schools ? DB.schools.find(function(s){return s.code===code;}) : null;
+  if(!found){
+    let ipoCloud = await cloudFindSchoolByCode(code);
+    if(ipoCloud){
+      await cloudLoadByCode(code);
+      found = DB.schools.find(function(s){return s.code===code;});
+    } else {
+      if(code !== "SINON-2027"){
+        alert("Code ya Shule SI SAHIHI! Uliza Admin Code sahihi.");
+        return;
+      }
+      DB.school={name:"Sinon Secondary School",mkoa:"Arusha",code:code};
+      DB.schools.push({name:"Sinon Secondary School",mkoa:"Arusha",code:code,active:true});
+    }
+  }
+  if(found && found.active===false){ alert("Hii Code IMEZIMWA na Mmiliki!"); return; }
+  DB.school={name:found?found.name:"Sinon Secondary School",mkoa:found?found.mkoa:"Arusha",code:code};
+  DB.c={jina:n,darasa:(DB.c&&DB.c.darasa)||"Form 1",mkondo:(DB.c&&DB.c.mkondo)||"A"};
+  DB.session.teacher=true;
+  save();
+  showHome();
+}
+window.addEventListener('load', function(){
+  if(DB.session && DB.session.teacher){
+    showHome();
+  } else {
+    showGate();
+  }
+});
 </script>
 </body>
 </html>
