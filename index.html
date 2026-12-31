@@ -405,7 +405,7 @@ async function doTeacherLogin(){
       await cloudLoadByCode(code);
       found = DB.schools.find(function(s){return s.code===code;});
     } else {
-      if(code !== "SINON-2027"){
+      if(code !== "SINON 2027"){
         alert("Code ya Shule SI SAHIHI! Uliza Admin Code sahihi.");
         return;
       }
